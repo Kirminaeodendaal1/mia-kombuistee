@@ -136,6 +136,50 @@
     .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
     #modalError { margin: 0; color: #A3354F; line-height: 1.6; }
 
+
+    /* ---------- how it works ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 820px; margin: 30px auto 0; padding: 0; list-style: none; text-align: left; }
+    .steps li { display: grid; align-content: start; gap: 4px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .steps .num { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 6px; border-radius: 50%; background: var(--paper-2); color: var(--rose-deep); font: 600 15px "Cormorant Garamond", Georgia, serif; }
+    .steps li:nth-child(2) .num { background: #FBE3EA; }
+    .steps li:nth-child(3) .num { background: #EEE6F7; }
+    .steps b { font: 600 19px "Cormorant Garamond", Georgia, serif; }
+    .steps span:not(.num) { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    /* ---------- toolbar ---------- */
+    .search-wrap { position: relative; flex: 1 1 260px; }
+    .search-wrap svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); }
+    .search-wrap input { width: 100%; padding-left: 42px; border-radius: 999px; }
+    .toggle { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 13px; cursor: pointer; user-select: none; }
+    .toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .toggle .track { position: relative; width: 40px; height: 22px; border-radius: 999px; background: #EAD7C6; transition: background .2s; }
+    .toggle .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .2s; }
+    .toggle input:checked + .track { background: var(--rose-deep); }
+    .toggle input:checked + .track::after { transform: translateX(18px); }
+    .toggle input:focus-visible + .track { outline: 3px solid rgba(180,69,106,.3); outline-offset: 2px; }
+    .chips { display: flex; gap: 8px; margin: 0 0 28px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 13px; cursor: pointer; transition: border-color .2s, background .2s; }
+    .chip:hover { border-color: var(--coral); }
+    .chip[aria-pressed="true"] { background: var(--rose-deep); border-color: var(--rose-deep); color: #fff; }
+    .chip .count { padding: 1px 7px; border-radius: 999px; background: var(--paper-2); color: var(--muted); font-size: 11px; }
+    .chip[aria-pressed="true"] .count { background: rgba(255,255,255,.22); color: #fff; }
+
+    /* ---------- sections ---------- */
+    .section { margin-bottom: 42px; }
+    .section-title { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font: 600 28px "Cormorant Garamond", Georgia, serif; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-6px); }
+    .section-title small { color: var(--muted); font: 400 12px "DM Sans", Arial, sans-serif; }
+    .price small { color: var(--muted); font-weight: 400; font-size: 11px; }
+    .shop-btn::after { content: " ↗"; }
+
+    /* ---------- thank-you ---------- */
+    .thanks-head { text-align: center; }
+    .thanks-heart { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 6px; border-radius: 50%; background: #FBE3EA; color: var(--rose-deep); font-size: 26px; }
+    .thanks-shops { display: flex; flex-wrap: wrap; gap: 8px; }
+    .thanks-shops .btn { flex: 1 1 auto; }
+    .thanks-list { margin: 0; padding: 14px 16px 14px 32px; border-radius: 10px; background: var(--white); border: 1px solid var(--line); color: var(--ink); font-size: 13px; line-height: 1.7; }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .gift-art img { height: 160px; }
@@ -162,7 +206,12 @@
       .details, .note, .rsvp, .theme { font-size: 17px; }
       .swatches span { width: 28px; height: 22px; }
       main { padding: 34px 14px 54px; }
-      .toolbar { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .toolbar { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      .steps { grid-template-columns: 1fr; gap: 10px; }
+      .steps li { grid-template-columns: 30px 1fr; column-gap: 12px; padding: 14px; }
+      .steps .num { grid-row: span 2; margin: 0; }
+      .section-title { font-size: 24px; }
+      .chips { margin-left: -14px; margin-right: -14px; padding: 0 14px 4px; }
       .filters { display: grid; grid-template-columns: 1fr 1fr; }
       .filters select { width: 100%; font-size: 12px; }
       .grid { gap: 11px; }
@@ -179,7 +228,7 @@
       .modal-actions .btn { flex: 1; }
     }
     @media (max-width: 380px) {
-      .grid, .filters { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
       .gift-art img { height: 170px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -280,7 +329,13 @@
     <section class="intro">
       <div class="eyebrow">Met liefde, vir Mia</div>
       <h2>’n Kombuis vol liefde, ’n huis vol herinneringe.</h2>
-      <p class="subtitle">Kies ’n geskenk hieronder. Gereserveerde geskenke word aangedui sodat niemand dieselfde ding koop nie. Het jy ’n oog op ’n groter geskenk? Dra saam met ander gaste daartoe by.</p>
+
+      <ol class="steps" aria-label="Hoe werk dit?">
+        <li><span class="num">1</span><b>Kies ’n geskenk</b><span>Blaai deur die lys of soek iets spesifieks.</span></li>
+        <li><span class="num">2</span><b>Reserveer dit</b><span>Dan weet ander gaste dit is reeds gekies – geen dubbele geskenke nie.</span></li>
+        <li><span class="num">3</span><b>Koop &amp; bring saam</b><span>Gebruik die winkelskakel en bring dit op 6 Februarie saam.</span></li>
+      </ol>
+
       <div class="progress-wrap">
         <div class="progress-label">
           <span>Geskenklys se vordering</span>
@@ -293,23 +348,20 @@
     </section>
 
     <section id="gifts">
-      <p class="notice success" id="toast" role="status" hidden></p>
-
       <div class="toolbar">
-        <input id="search" type="search" placeholder="Soek ’n geskenk…" aria-label="Soek geskenke">
-        <div class="filters">
-          <select id="category" aria-label="Filtreer volgens kategorie">
-            <option value="">Alle kategorieë</option>
-          </select>
-          <select id="availability" aria-label="Filtreer volgens beskikbaarheid">
-            <option value="">Alle geskenke</option>
-            <option value="available">Nog beskikbaar</option>
-            <option value="taken">Gereserveer / ten volle befonds</option>
-          </select>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Soek ’n geskenk…" aria-label="Soek geskenke">
         </div>
+        <label class="toggle">
+          <input type="checkbox" id="onlyAvailable">
+          <span class="track" aria-hidden="true"></span>
+          Wys net beskikbare geskenke
+        </label>
       </div>
+      <div class="chips" id="chips" role="group" aria-label="Kategorieë"></div>
 
-      <div id="giftGrid" class="grid"></div>
+      <div id="giftList"></div>
       <div class="notice" id="loadingNote" role="status">Die geskenklys word gelaai…</div>
     </section>
   </main>
@@ -358,6 +410,25 @@
     </form>
   </dialog>
 
+  <dialog id="thanksDialog" aria-labelledby="thanksTitle">
+    <div class="modal-head thanks-head">
+      <div class="thanks-heart" aria-hidden="true">♡</div>
+      <h2 id="thanksTitle">Baie dankie!</h2>
+      <p id="thanksText"></p>
+    </div>
+    <div class="modal-body">
+      <div id="thanksShops" class="thanks-shops"></div>
+      <ul class="thanks-list">
+        <li>Bring jou geskenk saam op <b id="tDate">6 Februarie 2027</b> (<span id="tTime">10:00–13:00</span>) na <span id="tVenue">16 Rissik str, Heidelberg</span>.</li>
+        <li>Moenie vergeet nie: stuur vooruit ’n <b>resep met ’n brief</b> vir Mia se resepteboekie.</li>
+        <li>RSVP voor of op <b>10 Januarie 2027</b>.</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="thanksClose">Terug na die lys</button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
   (() => {
     "use strict";
@@ -365,7 +436,7 @@
     const $ = id => document.getElementById(id);
     let gifts = [];
     let loaded = false;
-    let toastTimer;
+    let currentCat = "";
 
     const money = n => new Intl.NumberFormat("af-ZA", {
       style: "currency", currency: "ZAR", maximumFractionDigits: 2
@@ -376,6 +447,28 @@
     }[c]));
 
     const safeUrl = u => (typeof u === "string" && /^https:\/\//i.test(u.trim())) ? u.trim() : "";
+
+    const SHOPS = {
+      "superbalist.com": "Superbalist", "bedbathhome.co.za": "Bed Bath & Home", "poetry.co.za": "Poetry",
+      "mrphome.com": "Mr Price Home", "decofurnsa.co.za": "Decofurn", "bash.com": "Bash",
+      "yuppiechef.com": "Yuppiechef", "pepstores.com": "Pep", "woolworths.co.za": "Woolworths",
+      "makro.co.za": "Makro", "volpes.co.za": "Volpes", "takealot.com": "Takealot"
+    };
+    function shopName(url) {
+      try {
+        const host = new URL(url).hostname.replace(/^www2?\./, "");
+        return SHOPS[host] || host.split(".")[0].replace(/^\w/, c => c.toUpperCase());
+      } catch { return "winkel"; }
+    }
+    // all shop links of a gift as [{label, url}]
+    function shopLinks(g) {
+      const links = (Array.isArray(g.voucher_links) ? g.voucher_links : [])
+        .filter(l => l && l.label && safeUrl(l.url))
+        .map(l => ({ label: l.label, url: safeUrl(l.url) }));
+      const shop = safeUrl(g.shopping_url);
+      if (!links.length && shop) links.push({ label: "Koop by " + shopName(shop), url: shop });
+      return links;
+    }
 
     // ---- derived state for one gift ----
     function info(g) {
@@ -428,7 +521,7 @@
         render();
       } catch (err) {
         console.error(err);
-        if (loaded) return; // keep showing the last good list
+        if (loaded) return;
         note.replaceChildren(
           document.createTextNode("Mia se geskenklys kon nie gelaai word nie. Kontroleer jou internetverbinding en probeer weer."),
           document.createElement("br"), document.createElement("br")
@@ -443,38 +536,56 @@
     }
 
     // ---- rendering ----
-    function render() {
-      const catSel = $("category");
-      const prev = catSel.value;
-      const cats = [...new Set(gifts.map(g => g.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "af"));
-      catSel.innerHTML = '<option value="">Alle kategorieë</option>' +
-        cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      catSel.value = cats.includes(prev) ? prev : "";
+    const catOf = g => g.category || "Ander";
 
+    function renderChips() {
+      const cats = [...new Set(gifts.map(catOf))];
+      if (currentCat && !cats.includes(currentCat)) currentCat = "";
+      const avail = g => !info(g).taken;
+      const chip = (value, label, n) =>
+        `<button type="button" class="chip" data-cat="${esc(value)}" aria-pressed="${currentCat === value}">${esc(label)} <span class="count">${n}</span></button>`;
+      $("chips").innerHTML =
+        chip("", "Alles", gifts.filter(avail).length) +
+        cats.map(c => chip(c, c, gifts.filter(g => catOf(g) === c && avail(g)).length)).join("");
+    }
+
+    function render() {
+      renderChips();
       const q = $("search").value.trim().toLowerCase();
-      const cat = catSel.value;
-      const avail = $("availability").value;
+      const onlyAvail = $("onlyAvailable").checked;
 
       const list = gifts.filter(g => {
-        const s = info(g);
-        if (cat && g.category !== cat) return false;
+        if (currentCat && catOf(g) !== currentCat) return false;
         if (q && !`${g.title || ""} ${g.description || ""} ${g.category || ""}`.toLowerCase().includes(q)) return false;
-        if (avail === "available" && s.taken) return false;
-        if (avail === "taken" && !s.taken) return false;
+        if (onlyAvail && info(g).taken) return false;
         return true;
       });
 
-      $("giftGrid").innerHTML = list.length ? list.map(card).join("") : `
-        <div class="empty" style="grid-column:1/-1">
-          ${gifts.length ? "Geen geskenke pas by jou soektog nie. Probeer ’n ander soektog of kategorie."
-                         : "Daar is nog geen geskenke op die lys nie."}
-        </div>`;
+      // available first, keep admin's order otherwise
+      const byAvail = (a, b) => Number(info(a).taken) - Number(info(b).taken);
 
-      // overall progress: single + group gifts only (open/voucher gifts never "run out")
+      let html = "";
+      if (!list.length) {
+        html = `<div class="empty">${gifts.length
+          ? "Geen geskenke pas by jou soektog nie. Probeer ’n ander woord of kategorie."
+          : "Daar is nog geen geskenke op die lys nie."}</div>`;
+      } else {
+        const cats = [...new Set(list.map(catOf))];
+        html = cats.map(c => {
+          const items = list.filter(g => catOf(g) === c).sort(byAvail);
+          const free = items.filter(g => !info(g).taken).length;
+          return `<section class="section">
+            <h3 class="section-title">${esc(c)} <small>${free} beskikbaar</small></h3>
+            <div class="grid">${items.map(card).join("")}</div>
+          </section>`;
+        }).join("");
+      }
+      $("giftList").innerHTML = html;
+
       const countable = gifts.filter(g => (g.gift_type || "single") !== "open");
       const done = countable.filter(g => info(g).taken).length;
       const pct = countable.length ? Math.round(done / countable.length * 100) : 0;
-      $("progressText").textContent = `${done} van ${countable.length} geskenke gereserveer of befonds`;
+      $("progressText").textContent = `${done} van ${countable.length} geskenke reeds gekies`;
       $("progressBar").style.width = pct + "%";
       $("progressTrack").setAttribute("aria-valuenow", String(pct));
     }
@@ -482,16 +593,15 @@
     function card(g) {
       const s = info(g);
       const img = safeUrl(g.image_url);
-      const links = Array.isArray(g.voucher_links) ? g.voucher_links.filter(l => l && l.label && safeUrl(l.url)) : [];
-      const shop = safeUrl(g.shopping_url);
+      const links = shopLinks(g);
 
       let status = "";
       if (s.type === "single") {
         status = s.taken
-          ? `<div class="status taken">Reeds gereserveer${g.reserved_by ? " deur " + esc(g.reserved_by) : ""} ♡</div>`
-          : `<div class="status">Beskikbaar om te reserveer</div>`;
+          ? `<div class="status taken">Reeds gekies${g.reserved_by ? " deur " + esc(g.reserved_by) : ""} ♡</div>`
+          : "";
       } else if (s.type === "open") {
-        status = `<div class="status">Meer as een gas kan hierdie gee${s.count ? ` · ${s.count} het reeds` : ""}</div>`;
+        status = s.count ? `<div class="status">${s.count} ${s.count === 1 ? "gas gee" : "gaste gee"} dit reeds ♡</div>` : "";
       } else if (s.target <= 0) {
         status = `<div class="status">Teikenbedrag word nog bevestig</div>`;
       }
@@ -499,7 +609,7 @@
       const progress = s.type === "group" && s.target > 0 ? `
         <div class="gift-progress ${s.funded ? "complete" : ""}">
           <div class="gift-progress-label">
-            <span>${s.funded ? "Ten volle befonds – dankie!" : "Bydraevordering"}</span>
+            <span>${s.funded ? "Ten volle befonds – dankie!" : "Saam bydra"}</span>
             <strong>${s.pct}%</strong>
           </div>
           <div class="gift-progress-track" role="progressbar" aria-label="Bydraevordering" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}">
@@ -507,49 +617,59 @@
           </div>
           <div class="gift-progress-label">
             <span>${money(s.raised)} van ${money(s.target)}</span>
-            <span>${s.funded ? "Teiken bereik!" : money(s.remaining) + " benodig"}</span>
+            <span>${s.funded ? "Teiken bereik!" : money(s.remaining) + " oor"}</span>
           </div>
         </div>` : "";
 
       const price = s.type !== "group" && Number(g.price) > 0
-        ? `<div class="price">${money(g.price)}</div>` : "";
+        ? `<div class="price" title="Pryse kan by die winkel verander">± ${money(g.price)}</div>` : "";
 
       let label, disabled = false;
-      if (s.type === "single") { label = s.taken ? "Reeds gereserveer" : "Reserveer geskenk"; disabled = s.taken; }
+      if (s.type === "single") { label = s.taken ? "Reeds gekies" : "Reserveer"; disabled = s.taken; }
       else if (s.type === "group") {
         if (s.target <= 0) { label = "Nog nie beskikbaar nie"; disabled = true; }
         else if (s.funded) { label = "Ten volle befonds"; disabled = true; }
         else label = "Dra by";
       } else label = "Ek gee hierdie";
 
+      const shopButtons = s.taken ? "" :
+        links.map(l => `<a class="btn secondary shop-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("");
+
       return `
         <article class="gift ${s.taken ? "done" : ""}">
           ${img ? `<div class="gift-art"><img src="${esc(img)}" alt="${esc(g.title || "Kombuisgeskenk")}" loading="lazy" onerror="this.parentElement.remove()"></div>` : ""}
           <div class="gift-content">
-            <div class="category">${esc(g.category || "Geskenk")}${s.type === "group" ? " · Groepgeskenk" : ""}</div>
+            ${s.type === "group" ? `<div class="category">Groepgeskenk · gaste dra saam by</div>` : s.type === "open" ? `<div class="category">Meer as een gas kan dit gee</div>` : ""}
             <h3>${esc(g.title || "Geskenk")}</h3>
             ${g.description ? `<p class="description">${esc(g.description)}</p>` : ""}
             ${price}
             ${status}
             ${progress}
             <div class="gift-actions">
-              ${links.map(l => `<a class="btn secondary" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}
-              ${!links.length && shop ? `<a class="btn secondary" href="${esc(shop)}" target="_blank" rel="noopener noreferrer">Bekyk geskenk</a>` : ""}
+              ${shopButtons}
               <button class="btn main" type="button" data-id="${esc(g.id)}" ${disabled ? "disabled" : ""}>${label}</button>
             </div>
           </div>
         </article>`;
     }
 
-    // ---- dialog ----
+    // ---- claim dialog ----
     const dialog = $("claimDialog");
+    const thanks = $("thanksDialog");
     let current = null;
 
-    $("giftGrid").addEventListener("click", e => {
+    $("giftList").addEventListener("click", e => {
       const btn = e.target.closest("button[data-id]");
       if (!btn || btn.disabled) return;
       const g = gifts.find(x => String(x.id) === btn.dataset.id);
       if (g) openClaim(g);
+    });
+
+    $("chips").addEventListener("click", e => {
+      const c = e.target.closest(".chip");
+      if (!c) return;
+      currentCat = c.dataset.cat;
+      render();
     });
 
     function openClaim(g) {
@@ -563,14 +683,14 @@
       if (s.type === "group") {
         $("modalEyebrow").textContent = "Bydrae tot groepgeskenk";
         $("modalDescription").textContent = `Teiken: ${money(s.target)}. Reeds bygedra: ${money(s.raised)}.`;
-        $("amountLabel").textContent = "Bydrae-bedrag (R)";
+        $("amountLabel").textContent = "Hoeveel wil jy bydra? (R)";
         $("amountHint").textContent = `Daar word nog ${money(s.remaining)} benodig.`;
         amt.max = String(s.remaining); amt.required = true;
         $("amountField").hidden = false;
         $("submitClaim").textContent = "Dra by";
       } else if (s.type === "open") {
         $("modalEyebrow").textContent = "Laat Mia weet";
-        $("modalDescription").textContent = "Laat Mia weet jy gee hierdie geskenk. Ander gaste kan dit steeds ook kies.";
+        $("modalDescription").textContent = "Laat Mia weet jy gee dit. Ander gaste kan dit steeds ook kies.";
         $("amountLabel").textContent = "Bedrag (opsioneel, R)";
         $("amountHint").textContent = "Net vir Mia se rekord – niemand anders sien dit nie.";
         amt.removeAttribute("max"); amt.required = false;
@@ -578,21 +698,41 @@
         $("submitClaim").textContent = "Bevestig";
       } else {
         $("modalEyebrow").textContent = "Reserveer ’n geskenk";
-        $("modalDescription").textContent = "Wanneer jy dit reserveer, sien ander gaste dat dit reeds gekies is, sodat Mia nie twee kry nie.";
+        $("modalDescription").textContent = "Sodra jy dit reserveer, sien ander gaste dit is reeds gekies, sodat Mia nie twee kry nie.";
         amt.required = false;
         $("amountField").hidden = true;
-        $("submitClaim").textContent = "Reserveer geskenk";
+        $("submitClaim").textContent = "Reserveer";
       }
       dialog.showModal();
       $("guestName").focus();
     }
 
     $("cancelModal").addEventListener("click", () => dialog.close());
+    $("thanksClose").addEventListener("click", () => thanks.close());
+
+    function showThanks(g, name, type) {
+      const first = name.split(/\s+/)[0];
+      $("thanksTitle").textContent = `Baie dankie, ${first}!`;
+      $("thanksText").textContent =
+        type === "group" ? `Jou bydrae tot “${g.title}” is aangeteken.`
+        : type === "open" ? `Mia weet nou jy gee “${g.title}”.`
+        : `“${g.title}” is nou vir jou gereserveer – niemand anders kan dit kies nie.`;
+      const links = shopLinks(g);
+      $("thanksShops").innerHTML = links.length
+        ? links.map(l => `<a class="btn secondary shop-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")
+        : "";
+      $("thanksShops").hidden = !links.length;
+      $("tDate").textContent = $("eventDate").textContent;
+      $("tTime").textContent = $("eventTime").textContent;
+      $("tVenue").textContent = $("eventVenue").textContent;
+      thanks.showModal();
+    }
 
     $("claimForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!current) return;
-      const s = info(current);
+      const g = current;
+      const s = info(g);
       const err = $("modalError");
       const btn = $("submitClaim");
       const name = $("guestName").value.trim();
@@ -616,7 +756,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            gift_id: current.id,
+            gift_id: g.id,
             guest_name: name,
             is_anonymous: $("claimPrivacy").value === "anonymous",
             amount: s.type === "single" ? null : amount,
@@ -627,32 +767,21 @@
         if (!r.ok) throw new Error(data.error || "Jou versoek kon nie gestoor word nie. Probeer asseblief weer.");
 
         dialog.close();
-        toast(s.type === "group" ? "Jou bydrae is aangeteken. Baie dankie! ♡"
-            : s.type === "open" ? "Dankie! Mia weet nou jy gee hierdie geskenk. ♡"
-            : "Jou geskenk is gereserveer. Baie dankie! ♡");
-        await loadGifts();
+        showThanks(g, name, s.type);
+        loadGifts();
       } catch (ex) {
         err.textContent = ex.message;
-        loadGifts(); // someone else may have just taken it – refresh in background
+        loadGifts();
       } finally {
         btn.disabled = false; btn.textContent = original;
       }
     });
 
-    function toast(text) {
-      const t = $("toast");
-      t.textContent = text; t.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
-    }
-
     $("search").addEventListener("input", render);
-    $("category").addEventListener("change", render);
-    $("availability").addEventListener("change", render);
+    $("onlyAvailable").addEventListener("change", render);
 
-    // keep the list fresh while guests browse
     document.addEventListener("visibilitychange", () => { if (!document.hidden && loaded) loadGifts(); });
-    setInterval(() => { if (!document.hidden && !dialog.open && loaded) loadGifts(); }, 60000);
+    setInterval(() => { if (!document.hidden && !dialog.open && !thanks.open && loaded) loadGifts(); }, 60000);
 
     loadEvent();
     loadGifts();
