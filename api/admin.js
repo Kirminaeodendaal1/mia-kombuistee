@@ -41,6 +41,9 @@ export default async function handler(req, res) {
                     received_at = case when ${b.received} then now() else null end
                     where id = ${b.id}::uuid`;
         }
+                if (typeof b.thanked === "boolean") {
+          await sql`update kt_claims set thanked = ${b.thanked} where id = ${b.id}::uuid`;
+        }
         if (typeof b.cancelled === "boolean") {
           await sql`update kt_claims set cancelled = ${b.cancelled} where id = ${b.id}::uuid`;
         }
