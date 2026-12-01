@@ -237,6 +237,10 @@
     .link-btn:hover { background: #FBE9EE; }
     .status.mine-status { background: #E7EFDD; color: #3F5A2E; }
 
+
+    .shop-note { display: flex; align-items: flex-start; gap: 10px; max-width: 820px; margin: 14px auto 0; padding: 12px 16px; border: 1px dashed #E9C9A9; border-radius: 12px; background: #FFF6EC; color: var(--ink); font-size: 13px; line-height: 1.6; text-align: left; }
+    .shop-note svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; color: var(--coral); }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .gift-art { height: 170px; }
@@ -404,8 +408,13 @@
       <ol class="steps" aria-label="Hoe werk dit?">
         <li><span class="num">1</span><b>Kies ’n geskenk</b><span>Blaai deur die lys of soek iets spesifieks.</span></li>
         <li><span class="num">2</span><b>Reserveer dit</b><span>Dan weet ander gaste dit is reeds gekies – geen dubbele geskenke nie.</span></li>
-        <li><span class="num">3</span><b>Koop &amp; bring saam</b><span>Gebruik die winkelskakel en bring dit op 6 Februarie saam.</span></li>
+        <li><span class="num">3</span><b>Koop &amp; bring saam</b><span>Koop dit waar jy wil en bring dit op 6 Februarie saam.</span></li>
       </ol>
+
+      <p class="shop-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <span><b>Die winkels en produkte is net voorstelle.</b> Jy hoef nie presies dié produk by dié winkel te koop nie – iets soortgelyks van enige winkel is net so welkom.</span>
+      </p>
 
       <div class="progress-wrap">
         <div class="progress-label">
