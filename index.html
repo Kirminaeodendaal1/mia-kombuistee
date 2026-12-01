@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="af">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta name="description" content="Mia se Kombuistee se geskenklys. Kies ’n spesiale geskenk of dra saam by tot ’n groepgeskenk.">
+  <title>Mia se Kombuistee | Geskenklys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #D8A6AD; --pink-dark: #A86F7B; --pink-deeper: #965B68;
+      --ivory: #FAF6F0; --white: #FFFEFC; --ink: #463D42; --muted: #82777A;
+      --line: #E8DED8; --sage: #A5A994; --lavender: #BEB0C5; --radius: 6px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+
+    .topbar { padding: 12px 16px; text-align: center; background: #F3E5C8; font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+
+    header { padding: 64px 20px 54px; text-align: center; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--pink-dark); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 16px 0 12px; font-family: "Dancing Script", cursive; font-size: clamp(56px, 7vw, 82px); font-weight: 400; line-height: 1.15; }
+    h1 em { display: block; color: var(--pink-dark); font-style: normal; }
+    .subtitle { max-width: 550px; margin: 17px auto; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .event-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 27px 0; }
+    .pill { padding: 10px 15px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); font-size: 12px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 12px 20px; border: 1px solid var(--pink-dark); border-radius: 5px; background: var(--pink-dark); color: #fff; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s; }
+    .btn:hover:not(:disabled) { background: var(--pink-deeper); border-color: var(--pink-deeper); }
+    .btn.secondary { border-color: var(--line); background: var(--white); color: var(--ink); }
+    .btn.secondary:hover:not(:disabled) { border-color: var(--pink-dark); background: #F5ECEA; }
+    .btn:disabled { opacity: .48; cursor: not-allowed; }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(168,111,123,.35); outline-offset: 3px; }
+
+    main { width: min(1160px, 100%); margin: 0 auto; padding: 48px 26px 82px; }
+    .intro { max-width: 710px; margin: 0 auto 43px; text-align: center; }
+    .intro h2 { margin: 13px 0; font-family: Georgia, serif; font-size: clamp(27px, 4vw, 39px); font-weight: 400; line-height: 1.4; }
+    .intro .subtitle { max-width: 640px; font-size: 14px; }
+
+    .progress-wrap { max-width: 490px; margin: 29px auto 0; padding: 21px 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .progress-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+    .progress { height: 9px; overflow: hidden; border-radius: 999px; background: #F1E9EF; }
+    .progress span { display: block; width: 0; height: 100%; background: var(--pink-dark); transition: width .35s; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 13px; margin: 35px 0 22px; }
+    input, select, textarea { min-width: 0; min-height: 46px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--ink); font-size: 13px; }
+    textarea { min-height: 80px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--lavender); outline: none; box-shadow: 0 0 0 3px rgba(190,176,197,.2); }
+    #search { flex: 1 1 230px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
+    .gift { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: border-color .22s; }
+    .gift:hover { border-color: var(--pink); }
+    .gift.done { opacity: .78; }
+    .gift-art { background: #F2E8E2; }
+    .gift-art img { display: block; width: 100%; height: 210px; object-fit: cover; }
+    .gift-content { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 23px; }
+    .category { color: var(--pink-dark); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .gift h3 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; }
+    .description { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+    .price { color: var(--pink-dark); font-size: 15px; font-weight: 600; }
+    .status { padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--ivory); color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .status.taken { border-color: #E8D5D8; background: #F7ECEC; color: #986D76; }
+    .status.complete { border-color: #D8D9C9; background: #F1F0E8; color: #6E7260; }
+
+    .gift-progress { display: grid; gap: 8px; padding: 13px; border: 1px solid var(--line); border-radius: 5px; background: var(--ivory); }
+    .gift-progress.complete { background: #F1F0E8; border-color: #D8D9C9; }
+    .gift-progress-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; color: var(--muted); font-size: 11px; }
+    .gift-progress-label strong { color: var(--pink-dark); }
+    .gift-progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: var(--line); }
+    .gift-progress-fill { height: 100%; background: var(--pink-dark); transition: width .35s; }
+    .gift-progress.complete .gift-progress-fill { background: var(--sage); }
+
+    .gift-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 5px; }
+    .gift-actions .btn { flex: 1 1 auto; min-width: 0; padding: 11px 12px; font-size: 12px; }
+    .gift-actions > .btn.main { flex-basis: 100%; }
+
+    .empty, .notice { padding: 27px; border: 1px dashed #E6D8E5; border-radius: var(--radius); background: #fff; color: var(--muted); font-size: 14px; line-height: 1.8; text-align: center; }
+    .notice.success { border-style: solid; border-color: #D8D9C9; background: #F1F0E8; color: #5D6150; }
+    #toast { position: sticky; top: 12px; z-index: 5; margin-bottom: 18px; }
+
+    footer { padding: 32px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.9; text-align: center; }
+
+    dialog { width: min(480px, calc(100% - 28px)); max-height: min(90vh, 780px); overflow-y: auto; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--ivory); color: var(--ink); box-shadow: 0 22px 70px rgba(50,32,50,.2); }
+    dialog::backdrop { background: rgba(53,39,52,.45); backdrop-filter: blur(4px); }
+    .modal-head { padding: 25px 25px 0; }
+    .modal-head h2 { margin: 8px 0; font-family: Georgia, serif; font-size: 26px; font-weight: 400; line-height: 1.3; }
+    .modal-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .modal-body { display: grid; gap: 15px; padding: 21px 25px 25px; font-size: 13px; }
+    .modal-body label { display: grid; gap: 7px; line-height: 1.5; }
+    .modal-body .hint { color: var(--muted); font-size: 11px; }
+    .modal-body input, .modal-body select, .modal-body textarea { width: 100%; }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+    #modalError { margin: 0; color: #A34D5D; line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+      .gift-art img { height: 160px; }
+      main { padding: 40px 20px 70px; }
+    }
+    @media (max-width: 600px) {
+      header { padding: 45px 17px 38px; }
+      .topbar { font-size: 9px; letter-spacing: .12em; }
+      h1 { font-size: clamp(54px, 13vw, 76px); }
+      .subtitle { font-size: 14px; }
+      .pill { padding: 9px 11px; font-size: 11px; }
+      main { padding: 33px 14px 54px; }
+      .toolbar { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .filters { display: grid; grid-template-columns: 1fr 1fr; }
+      .filters select { width: 100%; font-size: 12px; }
+      .grid { gap: 11px; }
+      .gift-art img { height: 120px; }
+      .gift-content { gap: 9px; padding: 13px; }
+      .category { font-size: 9px; letter-spacing: .06em; }
+      .gift h3 { font-size: 17px; }
+      .description { font-size: 12px; line-height: 1.6; }
+      .price { font-size: 13px; }
+      .status { padding: 8px; font-size: 11px; }
+      .gift-actions { flex-direction: column; gap: 7px; }
+      .gift-actions .btn { width: 100%; min-height: 40px; padding: 9px 8px; font-size: 11px; }
+      .modal-head { padding: 21px 19px 0; }
+      .modal-body { padding: 17px 19px 21px; }
+      .modal-actions .btn { flex: 1; }
+    }
+    @media (max-width: 380px) {
+      .grid, .filters { grid-template-columns: 1fr; }
+      .gift-art img { height: 170px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Met liefde gekies, net vir Mia</div>
+
+  <header>
+    <div class="eyebrow">Jy word hartlik uitgenooi na</div>
+    <h1>Mia se <em>Kombuistee</em></h1>
+    <p class="subtitle">Help Mia om van haar huis ’n tuiste te maak. Kyk gerus na die geskenklys en kies iets besonders vir haar nuwe hoofstuk.</p>
+    <div class="event-meta">
+      <span class="pill">♡ Kombuistee</span>
+      <span class="pill" id="eventDate">6 Februarie 2027</span>
+      <span class="pill" id="eventTime">10:00–13:00</span>
+      <span class="pill" id="eventVenue" hidden></span>
+    </div>
+    <a class="btn" href="#gifts">Kyk na die geskenklys</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Met liefde, vir Mia</div>
+      <h2>’n Kombuis vol liefde, ’n huis vol herinneringe.</h2>
+      <p class="subtitle">Kies ’n geskenk hieronder. Gereserveerde geskenke word aangedui sodat niemand dieselfde ding koop nie. Het jy ’n oog op ’n groter geskenk? Dra saam met ander gaste daartoe by.</p>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Geskenklys se vordering</span>
+          <span id="progressText">Laai tans…</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Geskenklys se vordering" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <span id="progressBar"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="gifts">
+      <p class="notice success" id="toast" role="status" hidden></p>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Soek ’n geskenk…" aria-label="Soek geskenke">
+        <div class="filters">
+          <select id="category" aria-label="Filtreer volgens kategorie">
+            <option value="">Alle kategorieë</option>
+          </select>
+          <select id="availability" aria-label="Filtreer volgens beskikbaarheid">
+            <option value="">Alle geskenke</option>
+            <option value="available">Nog beskikbaar</option>
+            <option value="taken">Gereserveer / ten volle befonds</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="giftGrid" class="grid"></div>
+      <div class="notice" id="loadingNote" role="status">Die geskenklys word gelaai…</div>
+    </section>
+  </main>
+
+  <footer>Met liefde gemaak vir Mia se spesiale dag. <span aria-hidden="true">♡</span></footer>
+
+  <dialog id="claimDialog" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div class="eyebrow" id="modalEyebrow">Reserveer ’n geskenk</div>
+      <h2 id="modalTitle">’n Spesiale geskenk</h2>
+      <p id="modalDescription"></p>
+    </div>
+
+    <form class="modal-body" id="claimForm" novalidate>
+      <label>
+        Jou naam
+        <input id="guestName" maxlength="100" autocomplete="name" placeholder="Bv. Tannie Elsa" required>
+        <span class="hint">Mia sien altyd jou naam, sodat sy vir jou dankie kan sê.</span>
+      </label>
+
+      <label>
+        Mag ander gaste jou naam sien?
+        <select id="claimPrivacy">
+          <option value="anonymous">Nee, hou dit tussen my en Mia</option>
+          <option value="named">Ja, wys my naam op die lys</option>
+        </select>
+      </label>
+
+      <label id="amountField" hidden>
+        <span id="amountLabel">Bydrae-bedrag (R)</span>
+        <input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="Byvoorbeeld 250">
+        <span class="hint" id="amountHint"></span>
+      </label>
+
+      <label>
+        Boodskap vir Mia (opsioneel)
+        <textarea id="message" maxlength="500" placeholder="’n Kort boodskap of nota…"></textarea>
+      </label>
+
+      <p id="modalError" role="alert"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="cancelModal">Kanselleer</button>
+        <button class="btn" id="submitClaim" type="submit">Bevestig</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    let gifts = [];
+    let loaded = false;
+    let toastTimer;
+
+    const money = n => new Intl.NumberFormat("af-ZA", {
+      style: "currency", currency: "ZAR", maximumFractionDigits: 2
+    }).format(Number(n || 0));
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const safeUrl = u => (typeof u === "string" && /^https:\/\//i.test(u.trim())) ? u.trim() : "";
+
+    // ---- derived state for one gift ----
+    function info(g) {
+      const type = g.gift_type || "single";
+      const target = Number(g.target || 0);
+      const raised = Number(g.raised || 0);
+      const remaining = Math.max(0, Math.round((target - raised) * 100) / 100);
+      const funded = type === "group" && target > 0 && raised >= target;
+      const taken = type === "single" ? Boolean(g.is_reserved) : funded;
+      const pct = target > 0 ? Math.min(100, Math.round(raised / target * 100)) : 0;
+      return { type, target, raised, remaining, funded, taken, pct, count: Number(g.giver_count || 0) };
+    }
+
+    // ---- loading ----
+    async function getJSON(url) {
+      const r = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || "Kon nie laai nie.");
+      return data;
+    }
+
+    async function loadEvent() {
+      try {
+        const { settings: e } = await getJSON("/api/event");
+        if (!e) return;
+        if (e.event_date) {
+          const d = new Date(e.event_date + "T00:00:00Z");
+          if (!Number.isNaN(d.getTime())) {
+            $("eventDate").textContent = new Intl.DateTimeFormat("af-ZA", {
+              day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+            }).format(d);
+          }
+        }
+        if (e.event_time) $("eventTime").textContent = e.event_time;
+        $("eventVenue").textContent = e.venue || "";
+        $("eventVenue").hidden = !e.venue;
+      } catch (err) {
+        console.warn("Gebeurtenisbesonderhede:", err);
+      }
+    }
+
+    async function loadGifts() {
+      const note = $("loadingNote");
+      if (!loaded) { note.hidden = false; note.textContent = "Die geskenklys word gelaai…"; }
+      try {
+        const data = await getJSON("/api/gifts");
+        if (!Array.isArray(data.gifts)) throw new Error("Onverwagte antwoord.");
+        gifts = data.gifts;
+        loaded = true;
+        note.hidden = true;
+        render();
+      } catch (err) {
+        console.error(err);
+        if (loaded) return; // keep showing the last good list
+        note.replaceChildren(
+          document.createTextNode("Mia se geskenklys kon nie gelaai word nie. Kontroleer jou internetverbinding en probeer weer."),
+          document.createElement("br"), document.createElement("br")
+        );
+        const retry = document.createElement("button");
+        retry.className = "btn"; retry.type = "button"; retry.textContent = "Probeer weer";
+        retry.addEventListener("click", loadGifts);
+        note.appendChild(retry);
+        note.hidden = false;
+        $("progressText").textContent = "—";
+      }
+    }
+
+    // ---- rendering ----
+    function render() {
+      const catSel = $("category");
+      const prev = catSel.value;
+      const cats = [...new Set(gifts.map(g => g.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "af"));
+      catSel.innerHTML = '<option value="">Alle kategorieë</option>' +
+        cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      catSel.value = cats.includes(prev) ? prev : "";
+
+      const q = $("search").value.trim().toLowerCase();
+      const cat = catSel.value;
+      const avail = $("availability").value;
+
+      const list = gifts.filter(g => {
+        const s = info(g);
+        if (cat && g.category !== cat) return false;
+        if (q && !`${g.title || ""} ${g.description || ""} ${g.category || ""}`.toLowerCase().includes(q)) return false;
+        if (avail === "available" && s.taken) return false;
+        if (avail === "taken" && !s.taken) return false;
+        return true;
+      });
+
+      $("giftGrid").innerHTML = list.length ? list.map(card).join("") : `
+        <div class="empty" style="grid-column:1/-1">
+          ${gifts.length ? "Geen geskenke pas by jou soektog nie. Probeer ’n ander soektog of kategorie."
+                         : "Daar is nog geen geskenke op die lys nie."}
+        </div>`;
+
+      // overall progress: single + group gifts only (open/voucher gifts never "run out")
+      const countable = gifts.filter(g => (g.gift_type || "single") !== "open");
+      const done = countable.filter(g => info(g).taken).length;
+      const pct = countable.length ? Math.round(done / countable.length * 100) : 0;
+      $("progressText").textContent = `${done} van ${countable.length} geskenke gereserveer of befonds`;
+      $("progressBar").style.width = pct + "%";
+      $("progressTrack").setAttribute("aria-valuenow", String(pct));
+    }
+
+    function card(g) {
+      const s = info(g);
+      const img = safeUrl(g.image_url);
+      const links = Array.isArray(g.voucher_links) ? g.voucher_links.filter(l => l && l.label && safeUrl(l.url)) : [];
+      const shop = safeUrl(g.shopping_url);
+
+      let status = "";
+      if (s.type === "single") {
+        status = s.taken
+          ? `<div class="status taken">Reeds gereserveer${g.reserved_by ? " deur " + esc(g.reserved_by) : ""} ♡</div>`
+          : `<div class="status">Beskikbaar om te reserveer</div>`;
+      } else if (s.type === "open") {
+        status = `<div class="status">Meer as een gas kan hierdie gee${s.count ? ` · ${s.count} het reeds` : ""}</div>`;
+      } else if (s.target <= 0) {
+        status = `<div class="status">Teikenbedrag word nog bevestig</div>`;
+      }
+
+      const progress = s.type === "group" && s.target > 0 ? `
+        <div class="gift-progress ${s.funded ? "complete" : ""}">
+          <div class="gift-progress-label">
+            <span>${s.funded ? "Ten volle befonds – dankie!" : "Bydraevordering"}</span>
+            <strong>${s.pct}%</strong>
+          </div>
+          <div class="gift-progress-track" role="progressbar" aria-label="Bydraevordering" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}">
+            <div class="gift-progress-fill" style="width:${s.pct}%"></div>
+          </div>
+          <div class="gift-progress-label">
+            <span>${money(s.raised)} van ${money(s.target)}</span>
+            <span>${s.funded ? "Teiken bereik!" : money(s.remaining) + " benodig"}</span>
+          </div>
+        </div>` : "";
+
+      const price = s.type === "group" ? "" :
+        `<div class="price">${Number(g.price) > 0 ? money(g.price) : (s.type === "open" ? "Enige bedrag" : "Prys word nog bevestig")}</div>`;
+
+      let label, disabled = false;
+      if (s.type === "single") { label = s.taken ? "Reeds gereserveer" : "Reserveer geskenk"; disabled = s.taken; }
+      else if (s.type === "group") {
+        if (s.target <= 0) { label = "Nog nie beskikbaar nie"; disabled = true; }
+        else if (s.funded) { label = "Ten volle befonds"; disabled = true; }
+        else label = "Dra by";
+      } else label = "Ek gee hierdie";
+
+      return `
+        <article class="gift ${s.taken ? "done" : ""}">
+          ${img ? `<div class="gift-art"><img src="${esc(img)}" alt="${esc(g.title || "Kombuisgeskenk")}" loading="lazy" onerror="this.parentElement.remove()"></div>` : ""}
+          <div class="gift-content">
+            <div class="category">${esc(g.category || "Geskenk")}${s.type === "group" ? " · Groepgeskenk" : ""}</div>
+            <h3>${esc(g.title || "Geskenk")}</h3>
+            ${g.description ? `<p class="description">${esc(g.description)}</p>` : ""}
+            ${price}
+            ${status}
+            ${progress}
+            <div class="gift-actions">
+              ${links.map(l => `<a class="btn secondary" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}
+              ${!links.length && shop ? `<a class="btn secondary" href="${esc(shop)}" target="_blank" rel="noopener noreferrer">Bekyk geskenk</a>` : ""}
+              <button class="btn main" type="button" data-id="${esc(g.id)}" ${disabled ? "disabled" : ""}>${label}</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    // ---- dialog ----
+    const dialog = $("claimDialog");
+    let current = null;
+
+    $("giftGrid").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-id]");
+      if (!btn || btn.disabled) return;
+      const g = gifts.find(x => String(x.id) === btn.dataset.id);
+      if (g) openClaim(g);
+    });
+
+    function openClaim(g) {
+      current = g;
+      const s = info(g);
+      $("claimForm").reset();
+      $("modalError").textContent = "";
+      $("modalTitle").textContent = g.title || "’n Spesiale geskenk";
+
+      const amt = $("amount");
+      if (s.type === "group") {
+        $("modalEyebrow").textContent = "Bydrae tot groepgeskenk";
+        $("modalDescription").textContent = `Teiken: ${money(s.target)}. Reeds bygedra: ${money(s.raised)}.`;
+        $("amountLabel").textContent = "Bydrae-bedrag (R)";
+        $("amountHint").textContent = `Daar word nog ${money(s.remaining)} benodig.`;
+        amt.max = String(s.remaining); amt.required = true;
+        $("amountField").hidden = false;
+        $("submitClaim").textContent = "Dra by";
+      } else if (s.type === "open") {
+        $("modalEyebrow").textContent = "Laat Mia weet";
+        $("modalDescription").textContent = "Laat Mia weet jy gee hierdie geskenk. Ander gaste kan dit steeds ook kies.";
+        $("amountLabel").textContent = "Bedrag (opsioneel, R)";
+        $("amountHint").textContent = "Net vir Mia se rekord – niemand anders sien dit nie.";
+        amt.removeAttribute("max"); amt.required = false;
+        $("amountField").hidden = false;
+        $("submitClaim").textContent = "Bevestig";
+      } else {
+        $("modalEyebrow").textContent = "Reserveer ’n geskenk";
+        $("modalDescription").textContent = "Wanneer jy dit reserveer, sien ander gaste dat dit reeds gekies is, sodat Mia nie twee kry nie.";
+        amt.required = false;
+        $("amountField").hidden = true;
+        $("submitClaim").textContent = "Reserveer geskenk";
+      }
+      dialog.showModal();
+      $("guestName").focus();
+    }
+
+    $("cancelModal").addEventListener("click", () => dialog.close());
+
+    $("claimForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!current) return;
+      const s = info(current);
+      const err = $("modalError");
+      const btn = $("submitClaim");
+      const name = $("guestName").value.trim();
+      const amountRaw = $("amount").value.trim();
+      const amount = amountRaw === "" ? null : Number(amountRaw);
+
+      if (!name) { err.textContent = "Vul asseblief jou naam in."; $("guestName").focus(); return; }
+      if (s.type === "group") {
+        if (!Number.isFinite(amount) || amount <= 0) { err.textContent = "Voer asseblief ’n bedrag groter as nul in."; return; }
+        if (amount > s.remaining) { err.textContent = `Daar word net ${money(s.remaining)} meer benodig.`; return; }
+      }
+      if (s.type === "open" && amount !== null && (!Number.isFinite(amount) || amount <= 0)) {
+        err.textContent = "Los die bedrag leeg of voer ’n geldige bedrag in."; return;
+      }
+
+      const original = btn.textContent;
+      btn.disabled = true; btn.textContent = "Stoor tans…"; err.textContent = "";
+
+      try {
+        const r = await fetch("/api/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            gift_id: current.id,
+            guest_name: name,
+            is_anonymous: $("claimPrivacy").value === "anonymous",
+            amount: s.type === "single" ? null : amount,
+            message: $("message").value.trim() || null
+          })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.error || "Jou versoek kon nie gestoor word nie. Probeer asseblief weer.");
+
+        dialog.close();
+        toast(s.type === "group" ? "Jou bydrae is aangeteken. Baie dankie! ♡"
+            : s.type === "open" ? "Dankie! Mia weet nou jy gee hierdie geskenk. ♡"
+            : "Jou geskenk is gereserveer. Baie dankie! ♡");
+        await loadGifts();
+      } catch (ex) {
+        err.textContent = ex.message;
+        loadGifts(); // someone else may have just taken it – refresh in background
+      } finally {
+        btn.disabled = false; btn.textContent = original;
+      }
+    });
+
+    function toast(text) {
+      const t = $("toast");
+      t.textContent = text; t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
+    }
+
+    $("search").addEventListener("input", render);
+    $("category").addEventListener("change", render);
+    $("availability").addEventListener("change", render);
+
+    // keep the list fresh while guests browse
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && loaded) loadGifts(); });
+    setInterval(() => { if (!document.hidden && !dialog.open && loaded) loadGifts(); }, 60000);
+
+    loadEvent();
+    loadGifts();
+  })();
+  </script>
+</body>
+</html>

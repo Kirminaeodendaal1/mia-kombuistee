@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Mia se Kombuistee</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink-dark:#A86F7B; --ivory:#FAF6F0; --white:#FFFEFC; --ink:#463D42; --muted:#82777A; --line:#E8DED8; --sage:#7F8670; --red:#A34D5D; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--ivory); color:var(--ink); font:14px/1.5 "DM Sans", Arial, sans-serif; }
+    button, input, select, textarea { font:inherit; color:inherit; }
+    [hidden] { display:none !important; }
+    .wrap { width:min(1200px,100%); margin:0 auto; padding:24px 18px 60px; }
+    h1 { margin:0; font:400 26px Georgia, serif; }
+    h2 { margin:0 0 12px; font:400 20px Georgia, serif; }
+    .muted { color:var(--muted); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:8px 14px; border:1px solid var(--pink-dark); border-radius:5px; background:var(--pink-dark); color:#fff; font-weight:600; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn.secondary { background:var(--white); color:var(--ink); border-color:var(--line); }
+    .btn.danger { background:var(--white); color:var(--red); border-color:#E5C7CD; }
+    .btn.small { min-height:30px; padding:4px 10px; font-size:12px; }
+    .btn:disabled { opacity:.5; cursor:wait; }
+    input, select, textarea { min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:5px; background:var(--white); }
+    textarea { min-height:70px; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px; }
+
+    #login { max-width:360px; margin:12vh auto; display:grid; gap:12px; }
+    .topline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px; }
+    .stat { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .stat b { display:block; font-size:24px; font-weight:600; }
+    .stat span { color:var(--muted); font-size:12px; }
+
+    .tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+    .tabs button { padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--white); cursor:pointer; }
+    .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+    .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center; }
+    .bar input[type=search] { flex:1 1 200px; }
+
+    table { width:100%; border-collapse:collapse; background:var(--white); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    th, td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#F4EEE8; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    tr.cancelled td { opacity:.45; text-decoration:line-through; }
+    tr.received td { background:#F4F5EE; }
+    td.actions { white-space:nowrap; }
+    .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; background:#F1E9EF; color:var(--pink-dark); }
+    .tag.ok { background:#E9ECDF; color:var(--sage); }
+    .tag.grey { background:#EEE; color:#777; }
+    .tick { width:20px; height:20px; min-height:0; accent-color:var(--sage); cursor:pointer; }
+    .msg { max-width:260px; white-space:pre-wrap; font-size:12px; color:var(--muted); }
+    .bar-mini { height:6px; background:var(--line); border-radius:9px; overflow:hidden; margin-top:4px; width:120px; }
+    .bar-mini i { display:block; height:100%; background:var(--pink-dark); }
+
+    dialog { width:min(560px,calc(100% - 24px)); max-height:92vh; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:0; background:var(--ivory); }
+    dialog::backdrop { background:rgba(53,39,52,.45); }
+    dialog form { display:grid; gap:12px; padding:22px; }
+    dialog label { display:grid; gap:5px; font-size:13px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .err { color:var(--red); margin:0; }
+    #toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:6px; z-index:20; }
+
+    @media (max-width:760px) {
+      table, thead, tbody, tr, td { display:block; }
+      thead { display:none; }
+      tr { border-bottom:6px solid var(--ivory); }
+      td { border:0; padding:6px 12px; }
+      td[data-l]::before { content:attr(data-l) ": "; color:var(--muted); font-size:11px; text-transform:uppercase; }
+      .row2 { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<form id="login" class="card">
+  <h1>Kombuistee admin</h1>
+  <p class="muted" style="margin:0">Enter the admin password you set in Vercel.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+  <p class="err" id="loginErr"></p>
+  <button class="btn">Log in</button>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <div class="topline">
+    <div>
+      <h1>Mia se Kombuistee — tracker</h1>
+      <div class="muted" id="updated"></div>
+    </div>
+    <div class="bar" style="margin:0">
+      <a class="btn secondary" href="/" target="_blank">View guest page</a>
+      <button class="btn secondary" id="refresh">Refresh</button>
+      <button class="btn secondary" id="logout">Log out</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="claims" aria-selected="true">Who's giving what</button>
+    <button role="tab" data-tab="gifts" aria-selected="false">Gift list</button>
+    <button role="tab" data-tab="event" aria-selected="false">Event details</button>
+  </div>
+
+  <!-- CLAIMS -->
+  <section id="tab-claims">
+    <div class="bar">
+      <input type="search" id="cSearch" placeholder="Search guest, gift or message…">
+      <select id="cFilter">
+        <option value="active">Active</option>
+        <option value="todo">Not yet received</option>
+        <option value="received">Received</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="all">Everything</option>
+      </select>
+      <button class="btn" id="addClaim">+ Add manually</button>
+      <button class="btn secondary" id="csv">Export CSV</button>
+    </div>
+    <table>
+      <thead><tr><th>Received</th><th>Guest</th><th>Gift</th><th>Amount</th><th>Message</th><th>When</th><th></th></tr></thead>
+      <tbody id="claimRows"></tbody>
+    </table>
+  </section>
+
+  <!-- GIFTS -->
+  <section id="tab-gifts" hidden>
+    <div class="bar">
+      <input type="search" id="gSearch" placeholder="Search gifts…">
+      <button class="btn" id="addGift">+ Add gift</button>
+    </div>
+    <table>
+      <thead><tr><th>Gift</th><th>Type</th><th>Price / target</th><th>Status</th><th>Givers</th><th></th></tr></thead>
+      <tbody id="giftRows"></tbody>
+    </table>
+  </section>
+
+  <!-- EVENT -->
+  <section id="tab-event" hidden>
+    <form id="eventForm" class="card" style="display:grid;gap:12px;max-width:480px">
+      <label>Date <input type="date" id="evDate"></label>
+      <label>Time <input id="evTime" placeholder="10:00–13:00"></label>
+      <label>Venue (optional) <input id="evVenue" placeholder="Address or place"></label>
+      <button class="btn">Save event details</button>
+    </form>
+  </section>
+</div>
+
+<!-- Gift editor -->
+<dialog id="giftDlg">
+  <form id="giftForm">
+    <h2 id="giftDlgTitle">Gift</h2>
+    <input type="hidden" id="gId">
+    <label>Title * <input id="gTitle" maxlength="150" required></label>
+    <label>Description <textarea id="gDesc" maxlength="1000"></textarea></label>
+    <div class="row2">
+      <label>Category <input id="gCat" list="catList" maxlength="80"></label>
+      <label>Type
+        <select id="gType">
+          <option value="single">Single – one guest reserves it</option>
+          <option value="group">Group – guests chip in</option>
+          <option value="open">Open – many can give (vouchers)</option>
+        </select>
+      </label>
+    </div>
+    <datalist id="catList"></datalist>
+    <div class="row2">
+      <label>Price (R) <input id="gPrice" type="number" min="0" step="0.01"></label>
+      <label id="gTargetWrap">Group target (R) <input id="gTarget" type="number" min="0" step="0.01" placeholder="Defaults to price"></label>
+    </div>
+    <label>Image URL (https://…) <input id="gImg" type="url"></label>
+    <label>Shop link (https://…) <input id="gShop" type="url"></label>
+    <label>Voucher / shop buttons — one per line as <code>Label | https://link</code>
+      <textarea id="gLinks" placeholder="Woolworths | https://www.woolworths.co.za/..."></textarea>
+    </label>
+    <div class="row2">
+      <label>Sort order (lower = first) <input id="gSort" type="number" step="1" value="0"></label>
+      <label>Visible to guests
+        <select id="gActive"><option value="true">Yes</option><option value="false">No (hidden)</option></select>
+      </label>
+    </div>
+    <p class="err" id="gErr"></p>
+    <div class="bar" style="justify-content:flex-end;margin:0">
+      <button type="button" class="btn secondary" data-close>Cancel</button>
+      <button class="btn">Save gift</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Manual claim -->
+<dialog id="claimDlg">
+  <form id="claimForm">
+    <h2>Add a gift someone told you about</h2>
+    <label>Gift <select id="mGift" required></select></label>
+    <label>Guest name <input id="mName" maxlength="100" required></label>
+    <label>Amount (R, group / optional) <input id="mAmount" type="number" min="0" step="0.01"></label>
+    <label>Show name to other guests?
+      <select id="mAnon"><option value="true">No</option><option value="false">Yes</option></select>
+    </label>
+    <label>Note <textarea id="mMsg" maxlength="500"></textarea></label>
+    <p class="err" id="mErr"></p>
+    <div class="bar" style="justify-content:flex-end;margin:0">
+      <button type="button" class="btn secondary" data-close>Cancel</button>
+      <button class="btn">Add</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const money = n => new Intl.NumberFormat("en-ZA", { style:"currency", currency:"ZAR" }).format(Number(n || 0));
+  const when = d => new Date(d).toLocaleString("en-ZA", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+  const TYPE = { single:"Single", group:"Group", open:"Open" };
+
+  let pw = sessionStorage.getItem("kt_pw") || "";
+  let data = { gifts:[], claims:[], event:{} };
+
+  // ---------- API ----------
+  async function api(method, body) {
+    const r = await fetch("/api/admin", {
+      method,
+      headers: { "Content-Type":"application/json", "x-admin-password": pw },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store"
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { logout(); throw new Error("Wrong password."); }
+    if (!r.ok) throw new Error(j.error || "Something went wrong.");
+    return j;
+  }
+  async function act(body, okMsg) {
+    try { await api("POST", body); if (okMsg) toast(okMsg); await load(); return true; }
+    catch (e) { toast(e.message); return false; }
+  }
+
+  function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3000); }
+
+  // ---------- auth ----------
+  $("login").addEventListener("submit", async e => {
+    e.preventDefault();
+    pw = $("pw").value;
+    try { await load(); sessionStorage.setItem("kt_pw", pw); }
+    catch (err) { $("loginErr").textContent = err.message; }
+  });
+  function logout() { pw = ""; sessionStorage.removeItem("kt_pw"); $("app").hidden = true; $("login").hidden = false; }
+  $("logout").addEventListener("click", logout);
+
+  // ---------- load + render ----------
+  async function load() {
+    data = await api("GET");
+    $("login").hidden = true; $("app").hidden = false;
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString("en-ZA", { hour:"2-digit", minute:"2-digit" });
+    renderStats(); renderClaims(); renderGifts(); fillEvent();
+  }
+  $("refresh").addEventListener("click", () => load().catch(e => toast(e.message)));
+  setInterval(() => { if (pw && !document.hidden && !document.querySelector("dialog[open]")) load().catch(() => {}); }, 30000);
+
+  function giftState(g) {
+    const target = Number(g.target || g.price || 0), raised = Number(g.raised || 0);
+    if (!g.active) return { label:"Hidden", cls:"grey" };
+    if (g.gift_type === "single") return g.giver_count > 0 ? { label:"Reserved", cls:"ok" } : { label:"Available", cls:"" };
+    if (g.gift_type === "group") return target > 0 && raised >= target ? { label:"Fully funded", cls:"ok" } : { label: target > 0 ? Math.round(raised / target * 100) + "% funded" : "No target", cls:"" };
+    return { label: g.giver_count ? g.giver_count + " giving" : "Open", cls: g.giver_count ? "ok" : "" };
+  }
+
+  function renderStats() {
+    const active = data.claims.filter(c => !c.cancelled);
+    const countable = data.gifts.filter(g => g.active && g.gift_type !== "open");
+    const done = countable.filter(g => giftState(g).cls === "ok").length;
+    const pledged = active.reduce((s, c) => s + Number(c.amount || 0), 0);
+    const received = active.filter(c => c.received).length;
+    $("stats").innerHTML = [
+      [`${done} / ${countable.length}`, "gifts reserved or funded"],
+      [active.length, "people giving (entries)"],
+      [`${received} / ${active.length}`, "marked as received"],
+      [money(pledged), "pledged to group gifts / vouchers"]
+    ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  }
+
+  function claimsFiltered() {
+    const q = $("cSearch").value.trim().toLowerCase();
+    const f = $("cFilter").value;
+    return data.claims.filter(c => {
+      if (f === "active" && c.cancelled) return false;
+      if (f === "todo" && (c.cancelled || c.received)) return false;
+      if (f === "received" && (c.cancelled || !c.received)) return false;
+      if (f === "cancelled" && !c.cancelled) return false;
+      return !q || `${c.guest_name} ${c.gift_title} ${c.message || ""}`.toLowerCase().includes(q);
+    });
+  }
+
+  function renderClaims() {
+    const rows = claimsFiltered();
+    $("claimRows").innerHTML = rows.length ? rows.map(c => `
+      <tr class="${c.cancelled ? "cancelled" : c.received ? "received" : ""}">
+        <td data-l="Received"><input type="checkbox" class="tick" data-recv="${c.id}" ${c.received ? "checked" : ""} ${c.cancelled ? "disabled" : ""} aria-label="Mark received"></td>
+        <td data-l="Guest"><b>${esc(c.guest_name)}</b><br><span class="tag ${c.is_anonymous ? "grey" : ""}">${c.is_anonymous ? "hidden from guests" : "name shown"}</span></td>
+        <td data-l="Gift">${esc(c.gift_title)} <span class="muted">(${TYPE[c.gift_type] || ""})</span></td>
+        <td data-l="Amount">${c.amount ? money(c.amount) : "—"}</td>
+        <td data-l="Message"><div class="msg">${esc(c.message || "")}</div></td>
+        <td data-l="When">${when(c.created_at)}${c.received_at ? `<br><span class="muted">rcvd ${when(c.received_at)}</span>` : ""}</td>
+        <td class="actions">
+          ${c.cancelled
+            ? `<button class="btn small secondary" data-restore="${c.id}">Restore</button>
+               <button class="btn small danger" data-del="${c.id}">Delete</button>`
+            : `<button class="btn small danger" data-cancel="${c.id}">Cancel</button>`}
+        </td>
+      </tr>`).join("") : `<tr><td colspan="7" class="muted">Nothing here yet.</td></tr>`;
+  }
+
+  $("claimRows").addEventListener("change", e => {
+    const id = e.target.dataset.recv;
+    if (id) act({ action:"claim_update", id, received:e.target.checked }, e.target.checked ? "Marked as received ✓" : "Unmarked");
+  });
+  $("claimRows").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.cancel && confirm("Cancel this entry? The gift becomes available to other guests again."))
+      act({ action:"claim_update", id:b.dataset.cancel, cancelled:true }, "Cancelled – gift is free again");
+    if (b.dataset.restore) act({ action:"claim_update", id:b.dataset.restore, cancelled:false }, "Restored");
+    if (b.dataset.del && confirm("Delete this entry permanently?")) act({ action:"claim_delete", id:b.dataset.del }, "Deleted");
+  });
+  $("cSearch").addEventListener("input", renderClaims);
+  $("cFilter").addEventListener("change", renderClaims);
+
+  // CSV
+  $("csv").addEventListener("click", () => {
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["Guest","Gift","Type","Amount","Name shown","Message","Received","Cancelled","Date"];
+    const lines = data.claims.map(c => [c.guest_name, c.gift_title, c.gift_type, c.amount || "", c.is_anonymous ? "No" : "Yes", c.message || "", c.received ? "Yes" : "No", c.cancelled ? "Yes" : "No", new Date(c.created_at).toISOString()].map(cell).join(","));
+    const blob = new Blob(["﻿" + [head.map(cell).join(","), ...lines].join("\r\n")], { type:"text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "mia-kombuistee-geskenke.csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ---------- gifts ----------
+  function renderGifts() {
+    const q = $("gSearch").value.trim().toLowerCase();
+    const rows = data.gifts.filter(g => !q || `${g.title} ${g.category || ""}`.toLowerCase().includes(q));
+    $("giftRows").innerHTML = rows.length ? rows.map(g => {
+      const st = giftState(g);
+      const target = Number(g.target || g.price || 0);
+      const pct = target ? Math.min(100, Math.round(Number(g.raised) / target * 100)) : 0;
+      const givers = data.claims.filter(c => c.gift_id === g.id && !c.cancelled).map(c => esc(c.guest_name)).join(", ");
+      return `<tr>
+        <td data-l="Gift"><b>${esc(g.title)}</b><br><span class="muted">${esc(g.category || "")}</span></td>
+        <td data-l="Type">${TYPE[g.gift_type]}</td>
+        <td data-l="Price">${g.gift_type === "group"
+          ? `${money(g.raised)} / ${money(target)}<div class="bar-mini"><i style="width:${pct}%"></i></div>`
+          : (Number(g.price) ? money(g.price) : "—")}</td>
+        <td data-l="Status"><span class="tag ${st.cls}">${esc(st.label)}</span></td>
+        <td data-l="Givers">${givers || '<span class="muted">—</span>'}</td>
+        <td class="actions">
+          <button class="btn small secondary" data-edit="${g.id}">Edit</button>
+          <button class="btn small danger" data-gdel="${g.id}">Delete</button>
+        </td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="6" class="muted">No gifts yet – click “Add gift”.</td></tr>`;
+
+    $("catList").innerHTML = [...new Set(data.gifts.map(g => g.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("");
+    $("mGift").innerHTML = data.gifts.filter(g => g.active).map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join("");
+  }
+  $("gSearch").addEventListener("input", renderGifts);
+
+  $("giftRows").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.edit) openGift(data.gifts.find(g => g.id === b.dataset.edit));
+    if (b.dataset.gdel) {
+      const g = data.gifts.find(x => x.id === b.dataset.gdel);
+      const n = data.claims.filter(c => c.gift_id === g.id).length;
+      if (confirm(`Delete “${g.title}”?${n ? `\n\nThis also deletes ${n} guest entr${n === 1 ? "y" : "ies"} for it. Tip: set it to Hidden instead to keep the record.` : ""}`))
+        act({ action:"gift_delete", id:g.id }, "Gift deleted");
+    }
+  });
+
+  $("addGift").addEventListener("click", () => openGift(null));
+  $("gType").addEventListener("change", () => $("gTargetWrap").hidden = $("gType").value !== "group");
+
+  function openGift(g) {
+    g = g || {};
+    $("giftDlgTitle").textContent = g.id ? "Edit gift" : "Add gift";
+    $("gId").value = g.id || "";
+    $("gTitle").value = g.title || "";
+    $("gDesc").value = g.description || "";
+    $("gCat").value = g.category || "";
+    $("gType").value = g.gift_type || "single";
+    $("gPrice").value = g.price ?? "";
+    $("gTarget").value = g.target ?? "";
+    $("gImg").value = g.image_url || "";
+    $("gShop").value = g.shopping_url || "";
+    $("gLinks").value = (g.voucher_links || []).map(l => `${l.label} | ${l.url}`).join("\n");
+    $("gSort").value = g.sort_order ?? 0;
+    $("gActive").value = g.active === false ? "false" : "true";
+    $("gTargetWrap").hidden = $("gType").value !== "group";
+    $("gErr").textContent = "";
+    $("giftDlg").showModal();
+  }
+
+  $("giftForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const links = $("gLinks").value.split("\n").map(l => l.split("|")).filter(p => p.length >= 2)
+      .map(([label, ...rest]) => ({ label:label.trim(), url:rest.join("|").trim() }));
+    const bad = links.find(l => !/^https:\/\//i.test(l.url));
+    if (bad) { $("gErr").textContent = `Link for “${bad.label}” must start with https://`; return; }
+    const ok = await act({ action:"gift_save", gift:{
+      id: $("gId").value || undefined,
+      title: $("gTitle").value, description: $("gDesc").value, category: $("gCat").value,
+      gift_type: $("gType").value, price: $("gPrice").value, target: $("gTarget").value,
+      image_url: $("gImg").value, shopping_url: $("gShop").value, voucher_links: links,
+      sort_order: $("gSort").value, active: $("gActive").value === "true"
+    }}, "Gift saved");
+    if (ok) $("giftDlg").close();
+  });
+
+  // ---------- manual claim ----------
+  $("addClaim").addEventListener("click", () => { $("claimForm").reset(); $("mErr").textContent = ""; $("claimDlg").showModal(); });
+  $("claimForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    try {
+      await api("POST", { action:"claim_add", gift_id:$("mGift").value, guest_name:$("mName").value,
+        amount:$("mAmount").value, is_anonymous:$("mAnon").value === "true", message:$("mMsg").value });
+      $("claimDlg").close(); toast("Added"); load();
+    } catch (err) { $("mErr").textContent = err.message; }
+  });
+
+  // ---------- event ----------
+  function fillEvent() {
+    if (document.activeElement && $("eventForm").contains(document.activeElement)) return;
+    $("evDate").value = data.event.event_date || "";
+    $("evTime").value = data.event.event_time || "";
+    $("evVenue").value = data.event.venue || "";
+  }
+  $("eventForm").addEventListener("submit", e => {
+    e.preventDefault();
+    act({ action:"event_save", event:{ event_date:$("evDate").value, event_time:$("evTime").value, venue:$("evVenue").value } }, "Event details saved");
+  });
+
+  // ---------- tabs & dialogs ----------
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    ["claims","gifts","event"].forEach(t => $("tab-" + t).hidden = t !== b.dataset.tab);
+  }));
+  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+
+  if (pw) load().catch(() => logout());
+})();
+</script>
+</body>
+</html>
