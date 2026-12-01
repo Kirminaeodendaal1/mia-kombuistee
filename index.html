@@ -220,10 +220,13 @@
     .pill-btn svg { width: 16px; height: 16px; color: var(--rose-deep); }
 
     /* ---------- photos ---------- */
-    .gift-art { position: relative; display: grid; place-items: center; height: 210px; overflow: hidden; background: #fff; border-bottom: 1px solid #F4E6D8; }
-    .gift-art img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
-    .gift-art.ph { background: color-mix(in srgb, var(--band) 14%, #FFFCF8); color: var(--band); }
-    .gift-art.ph svg { width: 92px; height: 92px; opacity: .9; overflow: visible; }
+    .gift-art { position: relative; display: grid; place-items: center; height: 220px; margin: 14px 14px 0; overflow: hidden; border-radius: 10px; background: #F7EDE4; isolation: isolate; }
+    .gift-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s ease; }
+    .gift:hover .gift-art img { transform: scale(1.04); }
+    .gift-art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(120,80,60,.08); background: linear-gradient(180deg, transparent 70%, rgba(250,236,222,.25)); pointer-events: none; }
+    .gift.done .gift-art img { filter: grayscale(.35) opacity(.8); }
+    .gift-art.ph { background: radial-gradient(circle at 50% 45%, #fff 0%, color-mix(in srgb, var(--band) 22%, #FFFCF8) 75%); color: var(--band); }
+    .gift-art.ph svg { width: 96px; height: 96px; opacity: .85; overflow: visible; }
 
     /* ---------- your choices ---------- */
     .mine { margin: 0 0 18px; padding: 16px 18px; border: 1px solid #D5E2C8; border-radius: var(--radius); background: #F2F6EC; }
@@ -236,7 +239,7 @@
 
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .gift-art { height: 160px; }
+      .gift-art { height: 170px; }
       main { padding: 40px 20px 70px; }
       .s1, .s2, .f2, .f7, .f6 { display: none; }
       header { padding: 110px 20px 120px; }
@@ -272,7 +275,7 @@
       .filters { display: grid; grid-template-columns: 1fr 1fr; }
       .filters select { width: 100%; font-size: 12px; }
       .grid { gap: 11px; }
-      .gift-art { height: 130px; }
+      .gift-art { height: 130px; margin: 8px 8px 0; border-radius: 8px; }
       .gift-art.ph svg { width: 64px; height: 64px; }
       .gift-content { gap: 9px; padding: 14px; }
       .category { font-size: 9px; letter-spacing: .06em; }
@@ -287,7 +290,7 @@
     }
     @media (max-width: 380px) {
       .grid { grid-template-columns: 1fr; }
-      .gift-art { height: 180px; }
+      .gift-art { height: 190px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
