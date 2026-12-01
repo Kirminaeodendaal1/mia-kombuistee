@@ -107,7 +107,6 @@
     .gift:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(160,100,60,.09); }
     .gift.done { opacity: .72; }
     .gift-art { background: var(--paper-2); }
-    .gift-art img { display: block; width: 100%; height: 210px; object-fit: cover; }
     .gift-content { display: flex; flex: 1; flex-direction: column; gap: 11px; padding: 22px; }
     .category { color: var(--rose-deep); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .gift h3 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 25px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
@@ -211,9 +210,33 @@
     .contact { margin: 10px 0 0; font-size: 13px; }
     .wa-link { color: var(--rose-deep); font-weight: 600; }
 
+
+    /* ---------- invite extras ---------- */
+    .venue-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(180,69,106,.45); text-underline-offset: 3px; }
+    .countdown { display: inline-block; margin: 4px 0 10px; padding: 6px 16px; border-radius: 999px; background: #FBE3EA; color: var(--rose-deep); font: 600 13px "DM Sans", Arial, sans-serif; letter-spacing: .02em; }
+    .invite-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 4px; }
+    .pill-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 500 12px "DM Sans", Arial, sans-serif; text-decoration: none; cursor: pointer; }
+    .pill-btn:hover { border-color: var(--coral); background: #FFF1E4; }
+    .pill-btn svg { width: 16px; height: 16px; color: var(--rose-deep); }
+
+    /* ---------- photos ---------- */
+    .gift-art { position: relative; display: grid; place-items: center; height: 210px; overflow: hidden; background: #fff; border-bottom: 1px solid #F4E6D8; }
+    .gift-art img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+    .gift-art.ph { background: color-mix(in srgb, var(--band) 14%, #FFFCF8); color: var(--band); }
+    .gift-art.ph svg { width: 92px; height: 92px; opacity: .9; overflow: visible; }
+
+    /* ---------- your choices ---------- */
+    .mine { margin: 0 0 18px; padding: 16px 18px; border: 1px solid #D5E2C8; border-radius: var(--radius); background: #F2F6EC; }
+    .mine h3 { margin: 0 0 8px; font: 600 20px "Cormorant Garamond", Georgia, serif; color: #3F5A2E; }
+    .mine ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .mine li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .link-btn { padding: 4px 10px; border: 1px solid #E5C7CF; border-radius: 999px; background: #fff; color: #A3354F; font-size: 12px; cursor: pointer; }
+    .link-btn:hover { background: #FBE9EE; }
+    .status.mine-status { background: #E7EFDD; color: #3F5A2E; }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .gift-art img { height: 160px; }
+      .gift-art { height: 160px; }
       main { padding: 40px 20px 70px; }
       .s1, .s2, .f2, .f7, .f6 { display: none; }
       header { padding: 110px 20px 120px; }
@@ -249,7 +272,8 @@
       .filters { display: grid; grid-template-columns: 1fr 1fr; }
       .filters select { width: 100%; font-size: 12px; }
       .grid { gap: 11px; }
-      .gift-art img { height: 120px; }
+      .gift-art { height: 130px; }
+      .gift-art.ph svg { width: 64px; height: 64px; }
       .gift-content { gap: 9px; padding: 14px; }
       .category { font-size: 9px; letter-spacing: .06em; }
       .gift h3 { font-size: 20px; }
@@ -263,7 +287,7 @@
     }
     @media (max-width: 380px) {
       .grid { grid-template-columns: 1fr; }
-      .gift-art img { height: 170px; }
+      .gift-art { height: 180px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -340,7 +364,17 @@
       <div class="details">
         <div><b>Datum:</b> <span id="eventDate">6 Februarie 2027</span></div>
         <div><b>Tyd:</b> <span id="eventTime">10:00–13:00</span></div>
-        <div id="venueLine"><b>Plek:</b> <span id="eventVenue">16 Rissik str, Heidelberg</span></div>
+        <div id="venueLine"><b>Plek:</b> <a id="venueLink" class="venue-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=16%20Rissik%20str%2C%20Heidelberg%2C%20South%20Africa"><span id="eventVenue">16 Rissik str, Heidelberg</span></a></div>
+      </div>
+
+      <div class="countdown" id="countdown" hidden></div>
+      <div class="invite-links">
+        <button type="button" class="pill-btn" id="addCal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Voeg by kalender</button>
+        <a class="pill-btn" id="mapBtn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=16%20Rissik%20str%2C%20Heidelberg%2C%20South%20Africa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          Wys op kaart</a>
       </div>
 
       <div class="theme"><b>Tema:</b> Dra enige van die aangewysde kleure</div>
@@ -393,6 +427,7 @@
           Wys net beskikbare geskenke
         </label>
       </div>
+      <div class="mine" id="mine" hidden></div>
       <div class="chips" id="chips" role="group" aria-label="Kategorieë"></div>
 
       <div id="giftList"></div>
@@ -498,7 +533,8 @@
         <li>Bring jou geskenk saam op <b id="tDate">6 Februarie 2027</b> (<span id="tTime">10:00–13:00</span>) na <span id="tVenue">16 Rissik str, Heidelberg</span>.</li>
         <li>Moenie vergeet nie: stuur ’n <b>resep met ’n brief</b> vir Mia se resepteboekie – <a href="#resep" class="inline-link" data-close-thanks>stuur dit aanlyn</a>.</li>
         <li>RSVP voor of op <b>10 Januarie 2027</b>.</li>
-        <li data-contact hidden>Verkeerde geskenk gekies? <a class="wa-link" target="_blank" rel="noopener noreferrer">WhatsApp <span class="cname"></span></a> en sy sal dit regmaak.</li>
+        <li>Verkeerd gekies? Jy kan dit self kanselleer onder <b>“Jou keuses”</b> bo-aan die lys (op hierdie foon).</li>
+        <li data-contact hidden>Ander vrae? <a class="wa-link" target="_blank" rel="noopener noreferrer">WhatsApp <span class="cname"></span></a>.</li>
       </ul>
       <div class="modal-actions">
         <button type="button" class="btn" id="thanksClose">Terug na die lys</button>
@@ -514,6 +550,14 @@
     let gifts = [];
     let loaded = false;
     let currentCat = "";
+    let eventISO = "2027-02-06";
+    let eventTime = "10:00–13:00";
+    let eventVenue = "16 Rissik str, Heidelberg";
+
+    // reservations made on this phone: [{id, token, gift_id, title}]
+    const MINE_KEY = "kt_mine_v1";
+    function getMine() { try { return JSON.parse(localStorage.getItem(MINE_KEY) || "[]"); } catch { return []; } }
+    function setMine(list) { try { localStorage.setItem(MINE_KEY, JSON.stringify(list)); } catch {} }
 
     const money = n => new Intl.NumberFormat("af-ZA", {
       style: "currency", currency: "ZAR", maximumFractionDigits: 2
@@ -524,6 +568,9 @@
     }[c]));
 
     const safeUrl = u => (typeof u === "string" && /^https:\/\//i.test(u.trim())) ? u.trim() : "";
+
+    window.FLOWER = '<svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#flower" x="-60" y="-60" width="120" height="120"/></svg>';
+    const FLOWER = window.FLOWER;
 
     const SHOPS = {
       "superbalist.com": "Superbalist", "bedbathhome.co.za": "Bed Bath & Home", "poetry.co.za": "Poetry",
@@ -571,6 +618,9 @@
       try {
         const { settings: e } = await getJSON("/api/event");
         if (!e) return;
+        if (e.event_date) eventISO = e.event_date;
+        if (e.event_time) eventTime = e.event_time;
+        if (e.venue) eventVenue = e.venue;
         if (e.event_date) {
           const d = new Date(e.event_date + "T00:00:00Z");
           if (!Number.isNaN(d.getTime())) {
@@ -582,6 +632,7 @@
         if (e.event_time) $("eventTime").textContent = e.event_time;
         if (e.venue) $("eventVenue").textContent = e.venue;
         setContact(e.contact_name, e.contact_phone);
+        setMap(); updateCountdown();
       } catch (err) {
         console.warn("Gebeurtenisbesonderhede:", err);
       }
@@ -596,6 +647,48 @@
       document.querySelectorAll(".cname").forEach(n => n.textContent = name || "ons");
       document.querySelectorAll("[data-contact]").forEach(el => el.hidden = false);
     }
+
+    // ---- map, countdown, calendar ----
+    function setMap() {
+      const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(eventVenue + ", South Africa");
+      $("venueLink").href = url; $("mapBtn").href = url;
+    }
+    function updateCountdown() {
+      const el = $("countdown");
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const day = new Date(eventISO + "T00:00:00");
+      const days = Math.round((day - today) / 86400000);
+      if (Number.isNaN(days) || days < 0) { el.hidden = true; return; }
+      el.textContent = days === 0 ? "Dis vandag! ♡" : days === 1 ? "Nog net 1 dag! ♡" : `Nog ${days} dae ♡`;
+      el.hidden = false;
+    }
+    function times() {
+      const m = String(eventTime).match(/(\d{1,2}):(\d{2})\D+(\d{1,2}):(\d{2})/);
+      return m ? [[+m[1], +m[2]], [+m[3], +m[4]]] : [[10, 0], [13, 0]];
+    }
+    $("addCal").addEventListener("click", () => {
+      const [a, b] = times();
+      const d = eventISO.replace(/-/g, "");
+      const p = n => String(n).padStart(2, "0");
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mia se Kombuistee//AF", "CALSCALE:GREGORIAN",
+        "BEGIN:VTIMEZONE", "TZID:Africa/Johannesburg", "BEGIN:STANDARD", "DTSTART:19700101T000000",
+        "TZOFFSETFROM:+0200", "TZOFFSETTO:+0200", "TZNAME:SAST", "END:STANDARD", "END:VTIMEZONE",
+        "BEGIN:VEVENT", `UID:kombuistee-${d}@mia-kombuistee`, `DTSTAMP:${stamp}`,
+        `DTSTART;TZID=Africa/Johannesburg:${d}T${p(a[0])}${p(a[1])}00`,
+        `DTEND;TZID=Africa/Johannesburg:${d}T${p(b[0])}${p(b[1])}00`,
+        "SUMMARY:Mia se Kombuistee", `LOCATION:${eventVenue.replace(/,/g, "\\,")}`,
+        "DESCRIPTION:Tema: dra geel\\, perske\\, pienk of lila. Geskenklys: https://mia-kombuistee.vercel.app",
+        "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Mia se Kombuistee is môre", "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url; link.download = "Mia-se-Kombuistee.ics";
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    });
 
     async function loadGifts() {
       const note = $("loadingNote");
@@ -637,7 +730,19 @@
         cats.map(c => chip(c, c, gifts.filter(g => catOf(g) === c && avail(g)).length)).join("");
     }
 
+    function renderMine() {
+      const mine = getMine();
+      const box = $("mine");
+      if (!mine.length) { box.hidden = true; box.innerHTML = ""; return; }
+      box.innerHTML = `<h3>Jou keuses ♡</h3><ul>${mine.map(m => `
+        <li><span>${esc(m.title)}${m.amount ? " · " + money(m.amount) : ""}</span>
+        <button type="button" class="link-btn" data-undo="${esc(m.id)}">Kanselleer</button></li>`).join("")}</ul>`;
+      box.hidden = false;
+    }
+    const mineFor = g => getMine().find(m => String(m.gift_id) === String(g.id));
+
     function render() {
+      renderMine();
       renderChips();
       const q = $("search").value.trim().toLowerCase();
       const onlyAvail = $("onlyAvailable").checked;
@@ -682,9 +787,12 @@
       const s = info(g);
       const img = safeUrl(g.image_url);
       const links = shopLinks(g);
+      const me = mineFor(g);
 
       let status = "";
-      if (s.type === "single") {
+      if (me) {
+        status = `<div class="status mine-status">${s.type === "group" ? "Jy het bygedra ♡" : "Jy het dit gekies ♡"} <button type="button" class="link-btn" data-undo="${esc(me.id)}">Kanselleer</button></div>`;
+      } else if (s.type === "single") {
         status = s.taken
           ? `<div class="status taken">Reeds gekies${g.reserved_by ? " deur " + esc(g.reserved_by) : ""} ♡</div>`
           : "";
@@ -713,19 +821,21 @@
         ? `<div class="price" title="Pryse kan by die winkel verander">± ${money(g.price)}</div>` : "";
 
       let label, disabled = false;
-      if (s.type === "single") { label = s.taken ? "Reeds gekies" : "Reserveer"; disabled = s.taken; }
+      if (s.type === "single") { label = me ? "Jou keuse ♡" : s.taken ? "Reeds gekies" : "Reserveer"; disabled = s.taken; }
       else if (s.type === "group") {
         if (s.target <= 0) { label = "Nog nie beskikbaar nie"; disabled = true; }
         else if (s.funded) { label = "Ten volle befonds"; disabled = true; }
         else label = "Dra by";
       } else label = "Ek gee hierdie";
 
-      const shopButtons = s.taken ? "" :
+      const shopButtons = s.taken && !me ? "" :
         links.map(l => `<a class="btn secondary shop-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("");
 
       return `
         <article class="gift ${s.taken ? "done" : ""}">
-          ${img ? `<div class="gift-art"><img src="${esc(img)}" alt="${esc(g.title || "Kombuisgeskenk")}" loading="lazy" onerror="this.parentElement.remove()"></div>` : ""}
+          ${img
+            ? `<div class="gift-art"><img src="${esc(img)}" alt="${esc(g.title || "Kombuisgeskenk")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('ph');this.outerHTML=FLOWER"></div>`
+            : `<div class="gift-art ph">${FLOWER}</div>`}
           <div class="gift-content">
             ${s.type === "group" ? `<div class="category">Groepgeskenk · gaste dra saam by</div>` : s.type === "open" ? `<div class="category">Meer as een gas kan dit gee</div>` : ""}
             <h3>${esc(g.title || "Geskenk")}</h3>
@@ -751,6 +861,25 @@
       if (!btn || btn.disabled) return;
       const g = gifts.find(x => String(x.id) === btn.dataset.id);
       if (g) openClaim(g);
+    });
+
+    document.addEventListener("click", async e => {
+      const b = e.target.closest("[data-undo]");
+      if (!b) return;
+      const m = getMine().find(x => x.id === b.dataset.undo);
+      if (!m) return;
+      if (!confirm(`Wil jy “${m.title}” kanselleer? Dan kan iemand anders dit kies.`)) return;
+      b.disabled = true;
+      try {
+        const r = await fetch("/api/unclaim", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ id: m.id, token: m.token }) });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok && r.status !== 404) throw new Error(data.error || "Kon nie kanselleer nie.");
+        setMine(getMine().filter(x => x.id !== m.id));
+        if (r.status === 404) alert(data.error);
+        await loadGifts();
+      } catch (ex) {
+        alert(ex.message); b.disabled = false;
+      }
     });
 
     $("chips").addEventListener("click", e => {
@@ -854,6 +983,9 @@
         const data = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(data.error || "Jou versoek kon nie gestoor word nie. Probeer asseblief weer.");
 
+        if (data.id && data.token) {
+          setMine(getMine().filter(m => m.id !== data.id).concat([{ id: data.id, token: data.token, gift_id: g.id, title: g.title, amount: s.type === "single" ? null : amount }]));
+        }
         dialog.close();
         showThanks(g, name, s.type);
         loadGifts();
@@ -903,6 +1035,7 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden && loaded) loadGifts(); });
     setInterval(() => { if (!document.hidden && !dialog.open && !thanks.open && loaded) loadGifts(); }, 60000);
 
+    setMap(); updateCountdown();
     loadEvent();
     loadGifts();
   })();
