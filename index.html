@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
+      --script: "Allura", cursive;
       --paper: #FDF4E6; --paper-2: #FBE7CF; --white: #FFFCF8;
       --peach: #F3B989; --coral: #E5895E; --rose: #E27A93; --rose-deep: #B4456A; --rose-deeper: #9A3758;
       --lav: #B9A3D9; --butter: #F2CF5B; --leaf: #6E9354;
@@ -49,7 +50,7 @@
     .s2 { width: 110px; height: 280px; top: 32%; right: -190px; transform: scaleX(-1); }
 
     .kicker { font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; font-weight: 500; }
-    h1 { margin: 6px 0 18px; font-family: "Allura", cursive; font-size: clamp(64px, 9vw, 96px); font-weight: 400; line-height: .95; color: var(--ink); }
+    h1 { margin: 6px 0 18px; font-family: var(--script); font-size: clamp(64px, 9vw, 96px); font-weight: 400; line-height: .95; color: var(--ink); }
     h1 em { display: block; font-style: normal; }
     .details { display: grid; gap: 4px; margin: 0 auto 18px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 20px; font-weight: 500; line-height: 1.45; }
     .details b { font-weight: 600; }
@@ -121,7 +122,7 @@
     #toast { position: sticky; top: 12px; z-index: 5; margin-bottom: 18px; }
 
     footer { padding: 34px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.9; text-align: center; }
-    footer .script { display: block; font-family: "Allura", cursive; font-size: 34px; color: var(--ink); }
+    footer .script { display: block; font-family: var(--script); font-size: 34px; color: var(--ink); }
 
     dialog { width: min(480px, calc(100% - 28px)); max-height: min(90vh, 780px); overflow-y: auto; padding: 0; border: 1px solid var(--line); border-top: 5px solid var(--rose); border-radius: var(--radius); background: var(--paper); color: var(--ink); box-shadow: 0 22px 70px rgba(80,40,30,.22); }
     dialog::backdrop { background: rgba(60,35,30,.42); backdrop-filter: blur(4px); }
