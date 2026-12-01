@@ -45,9 +45,9 @@
     .topline .bar { position:relative; z-index:1; }
     .kicker { font:600 11px "DM Sans"; letter-spacing:.2em; text-transform:uppercase; color:var(--rose-deep); }
 
-    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px; }
     .stat { --band:var(--peach); background:var(--white); border:1px solid var(--line); border-top:5px solid var(--band); border-radius:14px; padding:14px 16px; }
-    .stat:nth-child(2) { --band:var(--rose); } .stat:nth-child(3) { --band:var(--lav); } .stat:nth-child(4) { --band:var(--butter); }
+    .stat:nth-child(2) { --band:var(--rose); } .stat:nth-child(3) { --band:var(--lav); } .stat:nth-child(4) { --band:var(--leaf); } .stat:nth-child(5) { --band:var(--butter); }
     .stat b { display:block; font:600 30px/1.1 "Cormorant Garamond", Georgia, serif; }
     .stat span { color:var(--muted); font-size:12px; }
 
@@ -69,6 +69,7 @@
     .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; background:#FBE9EE; color:var(--rose-deep); }
     .tag.ok { background:#E7EFDD; color:#4E6A3B; }
     .tag.grey { background:#F3ECE6; color:var(--muted); }
+    .tick.thank { accent-color:var(--rose-deep); }
     .tick { width:20px; height:20px; min-height:0; accent-color:var(--leaf); cursor:pointer; }
     .msg { max-width:260px; white-space:pre-wrap; font-size:12px; color:var(--muted); font-style:italic; }
     .bar-mini { height:6px; background:#F3DFCB; border-radius:9px; overflow:hidden; margin-top:5px; width:120px; }
@@ -167,6 +168,8 @@
         <option value="active">Active</option>
         <option value="todo">Not yet received</option>
         <option value="received">Received</option>
+        <option value="tothank">Received, not yet thanked</option>
+        <option value="thanked">Thanked</option>
         <option value="cancelled">Cancelled</option>
         <option value="all">Everything</option>
       </select>
@@ -174,7 +177,7 @@
       <button class="btn secondary" id="csv">Export CSV</button>
     </div>
     <table>
-      <thead><tr><th>Received</th><th>Guest</th><th>Gift</th><th>Amount</th><th>Message</th><th>When</th><th></th></tr></thead>
+      <thead><tr><th>Received</th><th>Thanked</th><th>Guest</th><th>Gift</th><th>Amount</th><th>Message</th><th>When</th><th></th></tr></thead>
       <tbody id="claimRows"></tbody>
     </table>
   </section>
@@ -346,6 +349,7 @@
       [`${done} / ${countable.length}`, "gifts reserved or funded"],
       [active.length, "people giving (entries)"],
       [`${received} / ${active.length}`, "marked as received"],
+      [`${active.filter(c => c.thanked).length} / ${active.length}`, "thanked"],
       [money(pledged), "pledged to group gifts / vouchers"]
     ].map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
   }
@@ -358,6 +362,8 @@
       if (f === "todo" && (c.cancelled || c.received)) return false;
       if (f === "received" && (c.cancelled || !c.received)) return false;
       if (f === "cancelled" && !c.cancelled) return false;
+      if (f === "tothank" && (c.cancelled || !c.received || c.thanked)) return false;
+      if (f === "thanked" && (c.cancelled || !c.thanked)) return false;
       return !q || `${c.guest_name} ${c.gift_title} ${c.message || ""}`.toLowerCase().includes(q);
     });
   }
@@ -367,6 +373,7 @@
     $("claimRows").innerHTML = rows.length ? rows.map(c => `
       <tr class="${c.cancelled ? "cancelled" : c.received ? "received" : ""}">
         <td data-l="Received"><input type="checkbox" class="tick" data-recv="${c.id}" ${c.received ? "checked" : ""} ${c.cancelled ? "disabled" : ""} aria-label="Mark received"></td>
+        <td data-l="Thanked"><input type="checkbox" class="tick thank" data-thank="${c.id}" ${c.thanked ? "checked" : ""} ${c.cancelled ? "disabled" : ""} aria-label="Mark thanked"></td>
         <td data-l="Guest"><b>${esc(c.guest_name)}</b><br><span class="tag ${c.is_anonymous ? "grey" : ""}">${c.is_anonymous ? "hidden from guests" : "name shown"}</span></td>
         <td data-l="Gift">${esc(c.gift_title)} <span class="muted">(${TYPE[c.gift_type] || ""})</span></td>
         <td data-l="Amount">${c.amount ? money(c.amount) : "—"}</td>
@@ -378,12 +385,14 @@
                <button class="btn small danger" data-del="${c.id}">Delete</button>`
             : `<button class="btn small danger" data-cancel="${c.id}">Cancel</button>`}
         </td>
-      </tr>`).join("") : `<tr><td colspan="7" class="muted">Nothing here yet.</td></tr>`;
+      </tr>`).join("") : `<tr><td colspan="8" class="muted">Nothing here yet.</td></tr>`;
   }
 
   $("claimRows").addEventListener("change", e => {
     const id = e.target.dataset.recv;
     if (id) act({ action:"claim_update", id, received:e.target.checked }, e.target.checked ? "Marked as received ✓" : "Unmarked");
+    const tid = e.target.dataset.thank;
+    if (tid) act({ action:"claim_update", id:tid, thanked:e.target.checked }, e.target.checked ? "Marked as thanked ♡" : "Unmarked");
   });
   $("claimRows").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -398,8 +407,8 @@
   // CSV
   $("csv").addEventListener("click", () => {
     const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const head = ["Guest","Gift","Type","Amount","Name shown","Message","Received","Cancelled","Date"];
-    const lines = data.claims.map(c => [c.guest_name, c.gift_title, c.gift_type, c.amount || "", c.is_anonymous ? "No" : "Yes", c.message || "", c.received ? "Yes" : "No", c.cancelled ? "Yes" : "No", new Date(c.created_at).toISOString()].map(cell).join(","));
+    const head = ["Guest","Gift","Type","Amount","Name shown","Message","Received","Thanked","Cancelled","Date"];
+    const lines = data.claims.map(c => [c.guest_name, c.gift_title, c.gift_type, c.amount || "", c.is_anonymous ? "No" : "Yes", c.message || "", c.received ? "Yes" : "No", c.thanked ? "Yes" : "No", c.cancelled ? "Yes" : "No", new Date(c.created_at).toISOString()].map(cell).join(","));
     const blob = new Blob(["﻿" + [head.map(cell).join(","), ...lines].join("\r\n")], { type:"text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "mia-kombuistee-geskenke.csv"; a.click();
