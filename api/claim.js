@@ -21,7 +21,9 @@ export default async function handler(req, res) {
 
   try {
     const rows = await sql`select kt_claim_gift(${giftId}::uuid, ${anonymous}::boolean, ${name}::text, ${amount}::numeric, ${message}::text) as id`;
-    send(res, 200, { ok: true, id: rows[0].id });
+    const id = rows[0].id;
+    const [t] = await sql`select cancel_token from kt_claims where id = ${id}::uuid`;
+    send(res, 200, { ok: true, id, token: t ? t.cancel_token : null });
   } catch (err) {
     dbError(res, err, "Jou versoek kon nie gestoor word nie. Probeer asseblief weer.");
   }
