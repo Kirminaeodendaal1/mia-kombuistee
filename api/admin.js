@@ -16,7 +16,7 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === "GET") {
-      const [event] = await sql`select to_char(event_date,'YYYY-MM-DD') as event_date, event_time, venue from kt_event where id = 1`;
+      const [event] = await sql`select to_char(event_date,'YYYY-MM-DD') as event_date, event_time, venue, contact_name, contact_phone from kt_event where id = 1`;
       const gifts = await sql`
         select g.*,
           (select count(*)::int from kt_claims c where c.gift_id = g.id and not c.cancelled) as giver_count,
@@ -26,7 +26,8 @@ export default async function handler(req, res) {
         select c.*, g.title as gift_title, g.gift_type
         from kt_claims c join kt_gifts g on g.id = c.gift_id
         order by c.created_at desc`;
-      return send(res, 200, { event: event || {}, gifts, claims });
+      const recipes = await sql`select * from kt_recipes order by created_at desc`;
+      return send(res, 200, { event: event || {}, gifts, claims, recipes });
     }
 
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
@@ -110,10 +111,19 @@ export default async function handler(req, res) {
       case "event_save": {
         const e = b.event || {};
         const date = /^\d{4}-\d{2}-\d{2}$/.test(e.event_date || "") ? e.event_date : null;
-        await sql`insert into kt_event (id, event_date, event_time, venue)
-                  values (1, ${date}::date, ${txt(e.event_time, 40)}, ${txt(e.venue, 200)})
+        const phone = txt(e.contact_phone, 30);
+        if (phone && !/^[+\d][\d\s()-]{6,}$/.test(phone)) return send(res, 400, { error: "That phone number doesn't look right." });
+        await sql`insert into kt_event (id, event_date, event_time, venue, contact_name, contact_phone)
+                  values (1, ${date}::date, ${txt(e.event_time, 40)}, ${txt(e.venue, 200)}, ${txt(e.contact_name, 80)}, ${phone})
                   on conflict (id) do update set event_date = excluded.event_date,
-                    event_time = excluded.event_time, venue = excluded.venue`;
+                    event_time = excluded.event_time, venue = excluded.venue,
+                    contact_name = excluded.contact_name, contact_phone = excluded.contact_phone`;
+        return send(res, 200, { ok: true });
+      }
+
+      case "recipe_delete": {
+        if (!UUID.test(b.id)) return send(res, 400, { error: "Bad id" });
+        await sql`delete from kt_recipes where id = ${b.id}::uuid`;
         return send(res, 200, { ok: true });
       }
 
