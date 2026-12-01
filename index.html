@@ -391,8 +391,8 @@
           </div>
         </div>` : "";
 
-      const price = s.type === "group" ? "" :
-        `<div class="price">${Number(g.price) > 0 ? money(g.price) : (s.type === "open" ? "Enige bedrag" : "Prys word nog bevestig")}</div>`;
+         const price = s.type !== "group" && Number(g.price) > 0
+        ? `<div class="price">${money(g.price)}</div>` : "";
 
       let label, disabled = false;
       if (s.type === "single") { label = s.taken ? "Reeds gereserveer" : "Reserveer geskenk"; disabled = s.taken; }
