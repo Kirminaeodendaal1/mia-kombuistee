@@ -6,6 +6,17 @@
   <meta name="theme-color" content="#FDF4E6">
   <meta name="description" content="Mia se Kombuistee se geskenklys. Kies ’n spesiale geskenk of dra saam by tot ’n groepgeskenk.">
   <title>Mia se Kombuistee | Geskenklys</title>
+  <!-- WhatsApp / social preview. SITE = your public address -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="af_ZA">
+  <meta property="og:title" content="Mia se Kombuistee ♡ Geskenklys">
+  <meta property="og:description" content="6 Februarie 2027 · Kies ’n geskenk vir Mia en stuur jou resep vir haar resepteboekie.">
+  <meta property="og:url" content="https://mia-kombuistee.vercel.app/">
+  <meta property="og:image" content="https://mia-kombuistee.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -180,6 +191,26 @@
     .thanks-shops .btn { flex: 1 1 auto; }
     .thanks-list { margin: 0; padding: 14px 16px 14px 32px; border-radius: 10px; background: var(--white); border: 1px solid var(--line); color: var(--ink); font-size: 13px; line-height: 1.7; }
 
+
+    /* ---------- recipe ---------- */
+    .recipe { margin-top: 20px; }
+    .recipe-card { position: relative; max-width: 760px; margin: 0 auto; padding: 38px 36px; border: 1px solid var(--line); border-top: 5px solid var(--lav); border-radius: var(--radius); background: var(--white); text-align: center; }
+    .recipe-card h2 { margin: 10px 0 6px; font: 600 clamp(28px, 4vw, 38px)/1.2 "Cormorant Garamond", Georgia, serif; }
+    .recipe-card .subtitle { margin: 8px auto 24px; font-size: 14px; }
+    .recipe-form { display: grid; gap: 14px; text-align: left; }
+    .recipe-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+    .recipe-form input, .recipe-form textarea { width: 100%; }
+    .recipe-form .btn { justify-self: center; min-width: 220px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-error { margin: 0; color: #A3354F; font-size: 13px; text-align: center; }
+    .form-error:empty { display: none; }
+    .recipe-thanks h3 { margin: 6px 0; font: 600 26px "Cormorant Garamond", Georgia, serif; }
+    .recipe-thanks p { color: var(--muted); }
+    .inline-link { color: var(--rose-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .contact { margin: 10px 0 0; font-size: 13px; }
+    .wa-link { color: var(--rose-deep); font-weight: 600; }
+
     @media (max-width: 900px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
       .gift-art img { height: 160px; }
@@ -208,6 +239,9 @@
       main { padding: 34px 14px 54px; }
       .toolbar { display: grid; grid-template-columns: 1fr; gap: 12px; }
       .steps { grid-template-columns: 1fr; gap: 10px; }
+      .row2 { grid-template-columns: 1fr; }
+      .recipe-card { padding: 28px 18px; }
+      .recipe-form .btn { width: 100%; }
       .steps li { grid-template-columns: 30px 1fr; column-gap: 12px; padding: 14px; }
       .steps .num { grid-row: span 2; margin: 0; }
       .section-title { font-size: 24px; }
@@ -317,7 +351,7 @@
         <span style="background:#BFA6DD"></span>
       </div>
 
-      <p class="note">Stuur vooruit enige resep met ’n brief vir die toekomstige bruid. Ons maak ’n resepteboekie.</p>
+      <p class="note">Stuur vooruit enige resep met ’n brief vir die toekomstige bruid. Ons maak ’n resepteboekie. <a class="inline-link" href="#resep">Stuur dit hier aanlyn ↓</a></p>
       <p class="rsvp"><b>RSVP</b> voor of op 10 Januarie 2027</p>
 
       <a class="btn" href="#gifts">Kyk na die geskenklys</a>
@@ -364,9 +398,51 @@
       <div id="giftList"></div>
       <div class="notice" id="loadingNote" role="status">Die geskenklys word gelaai…</div>
     </section>
+
+    <section id="resep" class="recipe">
+      <div class="recipe-card">
+        <div class="eyebrow">Vir Mia se resepteboekie</div>
+        <h2>Stuur jou gunsteling-resep</h2>
+        <p class="subtitle">Skryf ’n resep neer wat jy graag maak – en as jy wil, ’n kort brief of raad vir die toekomstige bruid. Ons druk dit almal in ’n boekie vir Mia.</p>
+
+        <form id="recipeForm" class="recipe-form" novalidate>
+          <div class="row2">
+            <label>Jou naam
+              <input id="rName" maxlength="100" autocomplete="name" placeholder="Bv. Tannie Elsa" required>
+            </label>
+            <label>Naam van die resep
+              <input id="rTitle" maxlength="150" placeholder="Bv. Ouma se melktert" required>
+            </label>
+          </div>
+          <label>Bestanddele
+            <textarea id="rIngredients" maxlength="4000" rows="5" placeholder="Een bestanddeel per lyn"></textarea>
+          </label>
+          <label>Metode
+            <textarea id="rMethod" maxlength="8000" rows="6" placeholder="Stap vir stap…" required></textarea>
+          </label>
+          <label>Brief of raad vir Mia (opsioneel)
+            <textarea id="rLetter" maxlength="4000" rows="4" placeholder="Liewe Mia…"></textarea>
+          </label>
+          <label class="trap" aria-hidden="true">Webwerf <input id="rWebsite" tabindex="-1" autocomplete="off"></label>
+          <p id="recipeError" class="form-error" role="alert"></p>
+          <button class="btn" id="recipeSubmit" type="submit">Stuur my resep</button>
+        </form>
+
+        <div id="recipeThanks" class="recipe-thanks" hidden>
+          <div class="thanks-heart" aria-hidden="true">♡</div>
+          <h3>Dankie! Jou resep is ontvang.</h3>
+          <p>Mia gaan dit so geniet. Wil jy nog een stuur?</p>
+          <button type="button" class="btn secondary" id="recipeAgain">Stuur nog ’n resep</button>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer><span class="script">Met liefde, vir Mia</span>Sien julle op 6 Februarie. <span aria-hidden="true">♡</span></footer>
+  <footer>
+    <span class="script">Met liefde, vir Mia</span>
+    Sien julle op 6 Februarie. <span aria-hidden="true">♡</span>
+    <p class="contact" data-contact hidden>Vrae, of verkeerde geskenk gekies? <a class="wa-link" target="_blank" rel="noopener noreferrer">WhatsApp <span class="cname"></span></a></p>
+  </footer>
 
   <dialog id="claimDialog" aria-labelledby="modalTitle">
     <div class="modal-head">
@@ -420,8 +496,9 @@
       <div id="thanksShops" class="thanks-shops"></div>
       <ul class="thanks-list">
         <li>Bring jou geskenk saam op <b id="tDate">6 Februarie 2027</b> (<span id="tTime">10:00–13:00</span>) na <span id="tVenue">16 Rissik str, Heidelberg</span>.</li>
-        <li>Moenie vergeet nie: stuur vooruit ’n <b>resep met ’n brief</b> vir Mia se resepteboekie.</li>
+        <li>Moenie vergeet nie: stuur ’n <b>resep met ’n brief</b> vir Mia se resepteboekie – <a href="#resep" class="inline-link" data-close-thanks>stuur dit aanlyn</a>.</li>
         <li>RSVP voor of op <b>10 Januarie 2027</b>.</li>
+        <li data-contact hidden>Verkeerde geskenk gekies? <a class="wa-link" target="_blank" rel="noopener noreferrer">WhatsApp <span class="cname"></span></a> en sy sal dit regmaak.</li>
       </ul>
       <div class="modal-actions">
         <button type="button" class="btn" id="thanksClose">Terug na die lys</button>
@@ -504,9 +581,20 @@
         }
         if (e.event_time) $("eventTime").textContent = e.event_time;
         if (e.venue) $("eventVenue").textContent = e.venue;
+        setContact(e.contact_name, e.contact_phone);
       } catch (err) {
         console.warn("Gebeurtenisbesonderhede:", err);
       }
+    }
+
+    // WhatsApp contact (set in admin → Event details)
+    function setContact(name, phone) {
+      const digits = String(phone || "").replace(/\D/g, "").replace(/^0/, "27");
+      if (digits.length < 9) return;
+      const url = "https://wa.me/" + digits;
+      document.querySelectorAll(".wa-link").forEach(a => a.href = url);
+      document.querySelectorAll(".cname").forEach(n => n.textContent = name || "ons");
+      document.querySelectorAll("[data-contact]").forEach(el => el.hidden = false);
     }
 
     async function loadGifts() {
@@ -775,6 +863,38 @@
       } finally {
         btn.disabled = false; btn.textContent = original;
       }
+    });
+
+    // ---- recipes ----
+    $("recipeForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = $("recipeError"), btn = $("recipeSubmit");
+      const body = {
+        guest_name: $("rName").value.trim(), title: $("rTitle").value.trim(),
+        ingredients: $("rIngredients").value.trim(), method: $("rMethod").value.trim(),
+        letter: $("rLetter").value.trim(), website: $("rWebsite").value
+      };
+      if (!body.guest_name) { err.textContent = "Vul asseblief jou naam in."; $("rName").focus(); return; }
+      if (!body.title) { err.textContent = "Gee asseblief jou resep ’n naam."; $("rTitle").focus(); return; }
+      if (!body.method) { err.textContent = "Skryf asseblief die metode neer."; $("rMethod").focus(); return; }
+      err.textContent = ""; btn.disabled = true; btn.textContent = "Stuur tans…";
+      try {
+        const r = await fetch("/api/recipe", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.error || "Jou resep kon nie gestoor word nie. Probeer asseblief weer.");
+        $("recipeForm").reset();
+        $("recipeForm").hidden = true; $("recipeThanks").hidden = false;
+      } catch (ex) {
+        err.textContent = ex.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "Stuur my resep";
+      }
+    });
+    $("recipeAgain").addEventListener("click", () => {
+      $("recipeThanks").hidden = true; $("recipeForm").hidden = false; $("rTitle").focus();
+    });
+    document.addEventListener("click", e => {
+      if (e.target.closest("[data-close-thanks]") && thanks.open) thanks.close();
     });
 
     $("search").addEventListener("input", render);
